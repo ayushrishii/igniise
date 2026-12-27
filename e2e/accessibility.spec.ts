@@ -17,6 +17,7 @@ const routes = [
 for (const route of routes) {
   test(`WCAG AA audit: ${route}`, async ({ page }) => {
     await page.goto(route);
+    await page.waitForLoadState("networkidle");
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();

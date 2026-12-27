@@ -14,6 +14,7 @@ import "./app.css";
 import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
 import { PlausibleAnalytics } from "./components/analytics";
+import { MotionProvider } from "./components/motion-provider";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -57,7 +58,9 @@ export default function App() {
         Skip to content
       </a>
       <SiteHeader />
-      <Outlet />
+      <MotionProvider>
+        <Outlet />
+      </MotionProvider>
       <SiteFooter />
       <PlausibleAnalytics />
     </div>

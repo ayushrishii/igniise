@@ -77,7 +77,7 @@ export function ShareActions({ url }: { url: string }) {
         type="button"
         className="share-button"
         aria-label="Copy article link"
-        {...({ command: "--copy", commandFor: targetId } as object)}
+        {...({ command: "--copy", commandfor: targetId } as object)}
       >
         {feedback === "Copied" ? (
           <Check aria-hidden="true" />

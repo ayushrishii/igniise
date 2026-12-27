@@ -320,7 +320,7 @@ button {
 .hero-copy h1 {
   max-width: 13ch;
   margin: 1.5rem 0 0;
-  font-size: clamp(3.1rem, 4vw, 5.8rem);
+  font-size: clamp(2rem, 4vw, 5.8rem);
   font-weight: 450;
   letter-spacing: -0.065em;
   line-height: 0.95;
@@ -1922,4 +1922,265 @@ a.editorial-index-row:hover {
 .download-meta {
   font-family: var(--font-mono);
   font-size: 0.7rem;
+}
+
+.brand-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  aspect-ratio: 1.45;
+  background: var(--color-cobalt);
+  padding: 0.2rem;
+}
+
+.brand-symbol img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-copy h1 .hero-line {
+  display: block;
+  overflow: hidden;
+  color: var(--color-ink);
+}
+
+.hero-copy h1 .hero-line > span {
+  display: block;
+  color: var(--color-ink);
+}
+
+.hero-copy h1 .hero-line em {
+  color: var(--color-cobalt);
+  font-style: normal;
+}
+
+.research-schematic {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 30rem;
+  margin: 0;
+  border-top: 1px solid var(--color-line);
+  padding: 1.25rem 1rem;
+  color: var(--color-cobalt-dark);
+}
+
+.schematic-topline,
+.research-schematic figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.03em;
+}
+
+.schematic-topline {
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.75rem;
+}
+
+.research-schematic figcaption {
+  border-top: 1px solid var(--color-line);
+  padding-top: 0.75rem;
+}
+
+.research-schematic pre {
+  width: max-content;
+  max-width: 100%;
+  margin: auto;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: clamp(0.55rem, 1.4vw, 0.88rem);
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.schematic-line {
+  display: block;
+}
+
+.reveal {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.reveal[data-reveal-state="pending"],
+.reveal[data-reveal-state="exited"] {
+  opacity: 0;
+  translate: 0 1.5rem;
+}
+
+.reveal[data-reveal-state="entered"],
+.reveal[data-reveal-state="exited"],
+.reveal[data-reveal-state="pending"] {
+  transition:
+    opacity 500ms ease-out,
+    translate 500ms ease-out;
+}
+
+.cursor-crab {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 25;
+  width: 5rem;
+  color: var(--color-cobalt-dark);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1.05;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.cursor-crab pre {
+  margin: 0;
+  padding: 0.35rem;
+  background: color-mix(in oklch, var(--color-paper) 90%, transparent);
+  font: inherit;
+}
+
+.split-action {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 180ms ease-out,
+    translate 120ms ease-out;
+}
+
+.split-action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-cobalt-dark);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 220ms ease-out;
+}
+
+.split-action:hover::before,
+.split-action:focus-visible::before {
+  scale: 1;
+}
+
+.split-action:active {
+  translate: 0 1px;
+}
+
+.menu-button,
+.site-menu[popover] {
+  transform-origin: top right;
+}
+
+.site-menu[popover] {
+  transition:
+    opacity 180ms ease-out,
+    translate 180ms ease-out,
+    display,
+    overlay;
+  transition-behavior: allow-discrete;
+}
+
+.module-nav a[aria-current="location"] {
+  background: var(--color-cobalt);
+  color: var(--color-paper);
+}
+
+html.lenis-enabled {
+  scroll-behavior: auto;
+}
+
+@media (min-width: 64rem) {
+  .research-schematic {
+    min-height: 38rem;
+    border-top: 0;
+    border-left: 1px solid var(--color-line);
+    padding: 2rem clamp(1.5rem, 4vw, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span {
+    animation: hero-line-in 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-line:nth-child(2) > span {
+    animation-delay: 70ms;
+  }
+
+  .hero-line:nth-child(3) > span {
+    animation-delay: 140ms;
+  }
+
+  .hero-line:nth-child(4) > span {
+    animation-delay: 210ms;
+  }
+
+  .schematic-line {
+    animation: schematic-line-in 500ms ease-out both;
+    animation-delay: calc(var(--line-index) * 28ms + 220ms);
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal {
+      animation: reveal-in both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+
+  @keyframes hero-line-in {
+    from {
+      opacity: 0;
+      translate: 0 105%;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes schematic-line-in {
+    from {
+      opacity: 0;
+      translate: 0 0.6rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-crab {
+    display: none;
+  }
+
+  .split-action::before {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-crab {
+    display: none;
+  }
 }

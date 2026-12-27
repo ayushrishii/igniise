@@ -1,6 +1,8 @@
 import { ArrowDownRight, ArrowRight, FileDown } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
-import { PowerMosaic } from "../components/power-mosaic";
+import { ResearchSchematic } from "../components/research-schematic";
+import { CursorCrab } from "~/components/cursor-crab";
+import { Reveal } from "~/components/reveal";
 import { DownloadLink } from "~/components/download-link";
 import { getPreviewState } from "~/sanity/session.server";
 import {
@@ -45,12 +47,25 @@ export default function Home() {
   const investigationUrl = `/investigations/${investigation.slug}`;
   return (
     <main id="main-content">
+      <CursorCrab />
       <section className="hero-grid grid-lines">
         <div className="hero-copy">
           <p className="eyebrow">An open investment office · Alberta, Canada</p>
           <h1>
-            I study how <span>private capital</span> finances the physical
-            economy—and how trusted relationships become ownership.
+            <span className="hero-line">
+              <span>
+                I study how <em>private capital</em>
+              </span>
+            </span>
+            <span className="hero-line">
+              <span>finances the physical economy—</span>
+            </span>
+            <span className="hero-line">
+              <span>and how trusted relationships</span>
+            </span>
+            <span className="hero-line">
+              <span>become ownership.</span>
+            </span>
           </h1>
           <p className="hero-intro">
             Follow consequential questions into real assets, private companies,
@@ -69,102 +84,109 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <PowerMosaic />
+        <ResearchSchematic />
       </section>
 
       <section className="active-investigation" aria-labelledby="active-title">
-        <div className="site-container">
-          <div className="section-topline">
-            <p className="eyebrow">Currently under investigation</p>
-            <span className="status-dot">{investigation.status}</span>
-          </div>
-          <div className="investigation-grid">
-            <div>
-              <p className="font-mono text-sm text-blue-soft">
-                Investigation {investigation.number}
-              </p>
-              <h2 id="active-title">{investigation.title}</h2>
-              <p className="decision-question">
-                {investigation.decisionQuestion}
-              </p>
-              <Link to={investigationUrl} className="text-link text-link-light">
-                Enter the investigation room <ArrowRight aria-hidden="true" />
-              </Link>
-              {investigation.executiveBrief && (
-                <DownloadLink file={investigation.executiveBrief} />
-              )}
+        <Reveal>
+          <div className="site-container">
+            <div className="section-topline">
+              <p className="eyebrow">Currently under investigation</p>
+              <span className="status-dot">{investigation.status}</span>
             </div>
-            <dl className="investigation-state">
+            <div className="investigation-grid">
               <div>
-                <dt>Working conviction</dt>
-                <dd>{investigation.workingConviction}</dd>
+                <p className="font-mono text-sm text-blue-soft">
+                  Investigation {investigation.number}
+                </p>
+                <h2 id="active-title">{investigation.title}</h2>
+                <p className="decision-question">
+                  {investigation.decisionQuestion}
+                </p>
+                <Link
+                  to={investigationUrl}
+                  className="text-link text-link-light"
+                >
+                  Enter the investigation room <ArrowRight aria-hidden="true" />
+                </Link>
+                {investigation.executiveBrief && (
+                  <DownloadLink file={investigation.executiveBrief} />
+                )}
               </div>
-              <div>
-                <dt>Current verdict</dt>
-                <dd>{investigation.currentVerdict}</dd>
-              </div>
-              <div>
-                <dt>Next unresolved question</dt>
-                <dd>{investigation.nextUnresolvedQuestion}</dd>
-              </div>
-            </dl>
+              <dl className="investigation-state">
+                <div>
+                  <dt>Working conviction</dt>
+                  <dd>{investigation.workingConviction}</dd>
+                </div>
+                <div>
+                  <dt>Current verdict</dt>
+                  <dd>{investigation.currentVerdict}</dd>
+                </div>
+                <div>
+                  <dt>Next unresolved question</dt>
+                  <dd>{investigation.nextUnresolvedQuestion}</dd>
+                </div>
+              </dl>
+            </div>
+            <p className="working-note">
+              Illustrative working content from the approved product mandate.
+              Claims remain revisable as cited evidence develops.
+            </p>
           </div>
-          <p className="working-note">
-            Illustrative working content from the approved product mandate.
-            Claims remain revisable as cited evidence develops.
-          </p>
-        </div>
+        </Reveal>
       </section>
 
       <section
         className="site-container section-space"
         aria-labelledby="research-desk-title"
       >
-        <div className="section-heading-row">
-          <div>
-            <p className="eyebrow">The research desk</p>
-            <h2 id="research-desk-title">Questions before conclusions.</h2>
+        <Reveal>
+          <div className="section-heading-row">
+            <div>
+              <p className="eyebrow">The research desk</p>
+              <h2 id="research-desk-title">Questions before conclusions.</h2>
+            </div>
+            <Link to="/research" className="text-link">
+              View research architecture <ArrowRight aria-hidden="true" />
+            </Link>
           </div>
-          <Link to="/research" className="text-link">
-            View research architecture <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="index-list">
-          {latestResearch && (
-            <Link
-              to={`/research/${latestResearch.slug}`}
-              className="index-row group"
-            >
-              <span className="index-number">/0.1</span>
-              <span>
-                <span className="row-kicker">
-                  Latest research memo · {latestResearch.publishedAt}
+          <div className="index-list">
+            {latestResearch && (
+              <Link
+                to={`/research/${latestResearch.slug}`}
+                className="index-row group"
+              >
+                <span className="index-number">/0.1</span>
+                <span>
+                  <span className="row-kicker">
+                    Latest research memo · {latestResearch.publishedAt}
+                  </span>
+                  <strong>{latestResearch.title}</strong>
                 </span>
-                <strong>{latestResearch.title}</strong>
+                <span className="row-state">Published</span>
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            )}
+            <Link to={`${investigationUrl}#ledger`} className="index-row group">
+              <span className="index-number">/0.2</span>
+              <span>
+                <span className="row-kicker">The bottleneck</span>
+                <strong>Announced power versus deliverable power</strong>
               </span>
-              <span className="row-state">Published</span>
+              <span className="row-state">Unresolved</span>
               <ArrowRight aria-hidden="true" />
             </Link>
-          )}
-          <Link to={`${investigationUrl}#ledger`} className="index-row group">
-            <span className="index-number">/0.2</span>
-            <span>
-              <span className="row-kicker">The bottleneck</span>
-              <strong>Announced power versus deliverable power</strong>
-            </span>
-            <span className="row-state">Unresolved</span>
-            <ArrowRight aria-hidden="true" />
-          </Link>
-          <Link to={`${investigationUrl}#ledger`} className="index-row group">
-            <span className="index-number">/0.3</span>
-            <span>
-              <span className="row-kicker">The customer</span>
-              <strong>Why infrastructure depends on bankable revenue</strong>
-            </span>
-            <span className="row-state">Working hypothesis</span>
-            <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
+            <Link to={`${investigationUrl}#ledger`} className="index-row group">
+              <span className="index-number">/0.3</span>
+              <span>
+                <span className="row-kicker">The customer</span>
+                <strong>Why infrastructure depends on bankable revenue</strong>
+              </span>
+              <span className="row-state">Working hypothesis</span>
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
       </section>
 
       <section className="editorial-split">

@@ -2,7 +2,7 @@
 
 ## Direction
 
-**Technical editorialism with visible thinking.** The interface combines tile.pt's exposed modular grid, electric cobalt, off-white/near-black polarity, oversized lowercase grotesk type, split rectangular controls, and tiled vector compositions with the indexed information rows and evidence discipline documented in VoltAgent's Palantir design analysis. All artwork and composition are original to igniise.
+**Technical editorialism with visible thinking.** The interface combines tile.pt's exposed modular grid, electric cobalt, off-white/near-black polarity, oversized lowercase grotesk type, split rectangular controls, and masked scroll choreography with the indexed information rows and evidence discipline documented in VoltAgent's Palantir design analysis. The supplied monogram, ASCII research schematic, and cursor-following ASCII crab are original to igniise.
 
 The homepage leads with the active question. Motion explains relationships among power, capital, evidence, and judgment; it never substitutes for research activity.
 
@@ -12,7 +12,7 @@ The homepage leads with the active question. Motion explains relationships among
 
 - `paper`: warm-neutral off-white, primary reading canvas.
 - `ink`: cool near-black, primary type and dark canvas.
-- `cobalt`: vivid electric blue, primary action and vector field; keep below roughly 10% of most reading views.
+- `cobalt`: vivid electric blue, primary action, monogram field, and schematic ink; keep below roughly 10% of most reading views.
 - `line`: low-contrast structural rules; interactive boundaries use a darker token.
 - `muted`: secondary text with at least 4.5:1 body contrast.
 - Evidence states pair text/icons with color: observed, reported, estimated, assumed, disputed.
@@ -32,7 +32,7 @@ Colors are implemented as OKLCH primitives, then semantic and component tokens. 
 
 - Mobile-first twelve-column conceptual grid; visible hairlines on expressive surfaces, quiet reading surfaces for articles.
 - Square to 4px corners. Split buttons share a boundary and invert on hover/focus.
-- Depth comes from surface polarity and layered vector tiles, not card shadows or glassmorphism.
+- Depth comes from surface polarity and aligned ASCII line work, not card shadows, glassmorphism, or arbitrary floating geometry.
 - Spacing follows 4/8px increments. Reading content remains visually quieter than the homepage.
 
 ## Components
@@ -47,8 +47,11 @@ Colors are implemented as OKLCH primitives, then semantic and component tokens. 
 ## Motion
 
 - Interactive responses use 160–240ms ease-out transforms/opacity.
-- Decorative vector layers may use bounded pointer and scroll transforms; semantic content stays in the DOM.
-- No autoplaying carousel or persistent decorative motion. Reduced-motion users receive static vector compositions and non-spatial color transitions.
+- The supplied white monogram sits on a cobalt field in the header and favicon; do not recolor it for light backgrounds.
+- The ASCII schematic maps POWER → MANDATE → C-001/C-002/C-003 → VERDICT with aligned rows and actual evidence states.
+- The cursor crab uses original ASCII frames, spring interpolation, and pointer-event isolation. It is hidden for coarse pointers, forms, and reduced motion.
+- Decorative ASCII layers may use bounded pointer and scroll transforms; semantic content stays in the DOM.
+- No autoplaying carousel or persistent decorative motion. Reduced-motion users receive static compositions and non-spatial color transitions.
 - Focus outlines remain unclipped and visible. Menus use native light dismiss/Escape behavior.
 
 ## Responsive behavior

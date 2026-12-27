@@ -1,6 +1,7 @@
 import { ArrowRight, CircleAlert } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
 import { EvidenceBadge } from "~/components/evidence-badge";
+import { InvestigationModuleNav } from "~/components/investigation-module-nav";
 import { getPreviewState } from "~/sanity/session.server";
 import { fetchArticles, fetchInvestigation } from "~/services/content.server";
 import type { Route } from "./+types/investigations.$slug";
@@ -13,7 +14,7 @@ const modules = [
   ["capital-stack", "Capital stack"],
   ["breakpoint", "Breakpoint exhibit"],
   ["verdict", "Verdict"],
-];
+] as const;
 
 export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData?.investigation)
@@ -74,16 +75,7 @@ export default function InvestigationRoom() {
         </div>
       </header>
 
-      <nav className="module-nav" aria-label="Investigation modules">
-        <div className="site-container">
-          {modules.map(([id, label], index) => (
-            <a href={`#${id}`} key={id}>
-              <span>/0.{index + 1}</span>
-              {label}
-            </a>
-          ))}
-        </div>
-      </nav>
+      <InvestigationModuleNav modules={modules} />
 
       <section
         id="mandate"
