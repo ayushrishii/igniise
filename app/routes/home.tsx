@@ -1,7 +1,6 @@
 import { ArrowDownRight, ArrowRight, FileDown } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
 import { ResearchSchematic } from "../components/research-schematic";
-import { CursorCrab } from "~/components/cursor-crab";
 import { Reveal } from "~/components/reveal";
 import { DownloadLink } from "~/components/download-link";
 import { getPreviewState } from "~/sanity/session.server";
@@ -47,7 +46,6 @@ export default function Home() {
   const investigationUrl = `/investigations/${investigation.slug}`;
   return (
     <main id="main-content">
-      <CursorCrab />
       <section className="hero-grid grid-lines">
         <div className="hero-copy">
           <p className="eyebrow">An open investment office · Alberta, Canada</p>

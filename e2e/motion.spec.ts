@@ -1,20 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("the crab follows pointer movement without intercepting controls", async ({
-  page,
-}) => {
+test("the homepage has no cursor-following easter egg", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/lenis-enabled/);
-  const crab = page.locator(".cursor-crab");
-  await expect(crab).toHaveAttribute("data-visible", "false");
+  await expect(page.locator(".cursor-crab")).toHaveCount(0);
   await page.mouse.move(500, 350);
-  await expect(crab).toHaveAttribute("data-visible", "true");
-  await expect(crab).toHaveCSS("pointer-events", "none");
-  await page.mouse.move(700, 420, { steps: 8 });
   await expect(page.locator(".hero-line").first()).toBeVisible();
 });
 
-test("reduced motion disables the crab, inertial scrolling, and masked entrances", async ({
+test("reduced motion disables inertial scrolling and masked entrances", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -24,11 +18,7 @@ test("reduced motion disables the crab, inertial scrolling, and masked entrances
     "animation-name",
     "none",
   );
-  await page.mouse.move(500, 350);
-  await expect(page.locator(".cursor-crab")).toHaveAttribute(
-    "data-visible",
-    "false",
-  );
+  await expect(page.locator(".cursor-crab")).toHaveCount(0);
 });
 
 test("module anchors complete with focus on the destination heading", async ({

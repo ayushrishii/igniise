@@ -2023,27 +2023,6 @@ a.editorial-index-row:hover {
     translate 500ms ease-out;
 }
 
-.cursor-crab {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  z-index: 25;
-  width: 5rem;
-  color: var(--color-cobalt-dark);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  line-height: 1.05;
-  pointer-events: none;
-  transform-origin: center;
-}
-
-.cursor-crab pre {
-  margin: 0;
-  padding: 0.35rem;
-  background: color-mix(in oklch, var(--color-paper) 90%, transparent);
-  font: inherit;
-}
-
 .split-action {
   position: relative;
   isolation: isolate;
@@ -2170,17 +2149,7 @@ html.lenis-enabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor-crab {
-    display: none;
-  }
-
   .split-action::before {
-    display: none;
-  }
-}
-
-@media (pointer: coarse) {
-  .cursor-crab {
     display: none;
   }
 }

@@ -2,7 +2,7 @@
 
 ## Direction
 
-**Technical editorialism with visible thinking.** The interface combines tile.pt's exposed modular grid, electric cobalt, off-white/near-black polarity, oversized lowercase grotesk type, split rectangular controls, and masked scroll choreography with the indexed information rows and evidence discipline documented in VoltAgent's Palantir design analysis. The supplied monogram, ASCII research schematic, and cursor-following ASCII crab are original to igniise.
+**Technical editorialism with visible thinking.** The interface combines tile.pt's exposed modular grid, electric cobalt, off-white/near-black polarity, oversized lowercase grotesk type, split rectangular controls, and masked scroll choreography with the indexed information rows and evidence discipline documented in VoltAgent's Palantir design analysis. The supplied monogram and ASCII research schematic are original to igniise.
 
 The homepage leads with the active question. Motion explains relationships among power, capital, evidence, and judgment; it never substitutes for research activity.
 
@@ -49,7 +49,6 @@ Colors are implemented as OKLCH primitives, then semantic and component tokens. 
 - Interactive responses use 160–240ms ease-out transforms/opacity.
 - The supplied white monogram sits on a cobalt field in the header and favicon; do not recolor it for light backgrounds.
 - The ASCII schematic maps POWER → MANDATE → C-001/C-002/C-003 → VERDICT with aligned rows and actual evidence states.
-- The cursor crab uses original ASCII frames, spring interpolation, and pointer-event isolation. It is hidden for coarse pointers, forms, and reduced motion.
 - Decorative ASCII layers may use bounded pointer and scroll transforms; semantic content stays in the DOM.
 - No autoplaying carousel or persistent decorative motion. Reduced-motion users receive static compositions and non-spatial color transitions.
 - Focus outlines remain unclipped and visible. Menus use native light dismiss/Escape behavior.
