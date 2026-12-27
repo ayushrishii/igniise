@@ -52,9 +52,12 @@ async function sendEmail(message: EmailMessage) {
   if (!from) throw new Error("Resend sender is not configured.");
   const { data, error } = await getResend().emails.send(
     { from, to: message.to, subject: message.subject, html: message.html },
-    message.idempotencyKey
-      ? { idempotencyKey: message.idempotencyKey }
-      : undefined,
+    {
+      signal: AbortSignal.timeout(10_000),
+      ...(message.idempotencyKey
+        ? { idempotencyKey: message.idempotencyKey }
+        : {}),
+    },
   );
   if (error) throw new Error(error.message);
   return { id: data.id };
@@ -64,20 +67,29 @@ function getGateway(): SubscriptionGateway {
   return {
     async upsert(email, topics) {
       const resend = getResend();
-      const existing = await resend.contacts.get({ email });
+      const existing = await resend.contacts.get(
+        { email },
+        { signal: AbortSignal.timeout(10_000) },
+      );
       let id: string;
       if (existing.data) {
-        const { data, error } = await resend.contacts.update({
-          email,
-          unsubscribed: false,
-        });
+        const { data, error } = await resend.contacts.update(
+          {
+            email,
+            unsubscribed: false,
+          },
+          { signal: AbortSignal.timeout(10_000) },
+        );
         if (error) throw new Error(error.message);
         id = data.id;
       } else {
-        const { data, error } = await resend.contacts.create({
-          email,
-          unsubscribed: false,
-        });
+        const { data, error } = await resend.contacts.create(
+          {
+            email,
+            unsubscribed: false,
+          },
+          { signal: AbortSignal.timeout(10_000) },
+        );
         if (error) throw new Error(error.message);
         id = data.id;
       }
@@ -86,31 +98,43 @@ function getGateway(): SubscriptionGateway {
     },
     async updateTopics(email, topics) {
       const selections: TopicSlug[] = ["research", "sovereign"];
-      const { data, error } = await getResend().contacts.topics.update({
-        email,
-        topics: selections.map((topic) => ({
-          id: topicId(topic),
-          subscription: topics.includes(topic) ? "opt_in" : "opt_out",
-        })),
-      });
+      const { data, error } = await getResend().contacts.topics.update(
+        {
+          email,
+          topics: selections.map((topic) => ({
+            id: topicId(topic),
+            subscription: topics.includes(topic) ? "opt_in" : "opt_out",
+          })),
+        },
+        { signal: AbortSignal.timeout(10_000) },
+      );
       if (error) throw new Error(error.message);
-      const reactivated = await getResend().contacts.update({
-        email,
-        unsubscribed: false,
-      });
+      const reactivated = await getResend().contacts.update(
+        {
+          email,
+          unsubscribed: false,
+        },
+        { signal: AbortSignal.timeout(10_000) },
+      );
       if (reactivated.error) throw new Error(reactivated.error.message);
       return { id: data.id };
     },
     async unsubscribeAll(email) {
-      const { data, error } = await getResend().contacts.update({
-        email,
-        unsubscribed: true,
-      });
+      const { data, error } = await getResend().contacts.update(
+        {
+          email,
+          unsubscribed: true,
+        },
+        { signal: AbortSignal.timeout(10_000) },
+      );
       if (error) throw new Error(error.message);
       return { id: data.id };
     },
     async listTopics(email) {
-      const { data, error } = await getResend().contacts.topics.list({ email });
+      const { data, error } = await getResend().contacts.topics.list(
+        { email },
+        { signal: AbortSignal.timeout(10_000) },
+      );
       if (error) throw new Error(error.message);
       const researchId = topicId("research");
       const sovereignId = topicId("sovereign");

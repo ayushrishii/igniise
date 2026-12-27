@@ -13,10 +13,24 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
+import { PlausibleAnalytics } from "./components/analytics";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
 ];
+
+export function headers() {
+  return {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy":
+      "geolocation=(), camera=(), microphone=(), accelerometer=()",
+    "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+    "Cache-Control": "public, max-age=0, must-revalidate",
+    Vary: "Cookie",
+  };
+}
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -45,6 +59,7 @@ export default function App() {
       <SiteHeader />
       <Outlet />
       <SiteFooter />
+      <PlausibleAnalytics />
     </div>
   );
 }

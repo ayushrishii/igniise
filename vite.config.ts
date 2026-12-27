@@ -19,6 +19,12 @@ export default defineConfig(({ mode }) => {
       "process.env.APP_ORIGIN": JSON.stringify(
         process.env.APP_ORIGIN || "http://localhost:5050",
       ),
+      "process.env.PUBLIC_PLAUSIBLE_DOMAIN": JSON.stringify(
+        process.env.PUBLIC_PLAUSIBLE_DOMAIN || "",
+      ),
+      "process.env.PUBLIC_PLAUSIBLE_SRC": JSON.stringify(
+        process.env.PUBLIC_PLAUSIBLE_SRC || "",
+      ),
     },
     plugins: [tailwindcss(), reactRouter()],
     resolve: { tsconfigPaths: true },

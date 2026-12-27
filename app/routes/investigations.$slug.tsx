@@ -4,6 +4,7 @@ import { EvidenceBadge } from "~/components/evidence-badge";
 import { getPreviewState } from "~/sanity/session.server";
 import { fetchArticles, fetchInvestigation } from "~/services/content.server";
 import type { Route } from "./+types/investigations.$slug";
+import { socialMeta } from "~/lib/seo";
 
 const modules = [
   ["mandate", "Mandate"],
@@ -17,11 +18,16 @@ const modules = [
 export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData?.investigation)
     return [{ title: "Investigation not found — igniise" }];
+  const title = `${loaderData.investigation.title} — Investigation ${loaderData.investigation.number} — igniise`;
   return [
-    {
-      title: `${loaderData.investigation.title} — Investigation ${loaderData.investigation.number} — igniise`,
-    },
+    { title },
     { name: "description", content: loaderData.investigation.decisionQuestion },
+    ...socialMeta({
+      title,
+      description: loaderData.investigation.decisionQuestion,
+      path: `/investigations/${loaderData.investigation.slug}`,
+      origin: process.env.APP_ORIGIN || "http://localhost:5050",
+    }),
     ...(loaderData.preview
       ? [{ name: "robots", content: "noindex, nofollow" }]
       : []),

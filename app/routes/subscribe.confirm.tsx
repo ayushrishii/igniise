@@ -7,6 +7,7 @@ import {
   useNavigation,
 } from "react-router";
 import { FormError, SubmitButton } from "~/components/form-primitives";
+import { AnalyticsEvent } from "~/components/analytics";
 import { isSameOriginMutation } from "~/lib/security";
 import {
   getSubscriptionDependencies,
@@ -82,6 +83,7 @@ export default function ConfirmSubscription() {
     <main id="main-content" className="site-container form-page-centered">
       {confirmed ? (
         <section className="form-success" role="status">
+          <AnalyticsEvent name="Subscription Confirmed" />
           <p className="eyebrow">Subscription confirmed</p>
           <h1>Welcome to igniise.</h1>
           <p>

@@ -38,6 +38,11 @@ export const investigation = defineType({
       type: "string",
       validation: (rule) => rule.required(),
     }),
+    defineField({
+      name: "executiveBrief",
+      type: "file",
+      options: { accept: "application/pdf" },
+    }),
     defineField({ name: "nextUnresolvedQuestion", type: "text", rows: 3 }),
     defineField({ name: "analystPerspective", type: "text", rows: 3 }),
     defineField({ name: "decisionAudience", type: "text", rows: 3 }),

@@ -2,6 +2,7 @@ import { useLoaderData } from "react-router";
 import { getPreviewState } from "~/sanity/session.server";
 import { fetchArticle } from "~/services/content.server";
 import { ArticleView } from "./research.$slug";
+import { socialMeta } from "~/lib/seo";
 import type { Route } from "./+types/sovereign-builder.$slug";
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -10,9 +11,16 @@ export function meta({ loaderData }: Route.MetaArgs) {
       { title: "Essay not found — igniise" },
       { name: "robots", content: "noindex" },
     ];
+  const title = `${loaderData.article.title} — The Sovereign Builder — igniise`;
   return [
-    { title: `${loaderData.article.title} — The Sovereign Builder — igniise` },
+    { title },
     { name: "description", content: loaderData.article.excerpt },
+    ...socialMeta({
+      title,
+      description: loaderData.article.excerpt,
+      path: `/sovereign-builder/${loaderData.article.slug}`,
+      origin: process.env.APP_ORIGIN || "http://localhost:5050",
+    }),
     ...(loaderData.preview
       ? [{ name: "robots", content: "noindex, nofollow" }]
       : []),

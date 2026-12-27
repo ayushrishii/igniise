@@ -20,5 +20,8 @@ export default [
   route("studio/*", "routes/studio.tsx"),
   route("api/preview/enable", "routes/api.preview.enable.ts"),
   route("api/preview/disable", "routes/api.preview.disable.ts"),
+  route("feed.xml", "routes/feed[.]xml.ts"),
+  route("sitemap.xml", "routes/sitemap[.]xml.ts"),
+  route("robots.txt", "routes/robots[.]txt.ts"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

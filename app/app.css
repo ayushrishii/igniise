@@ -1867,3 +1867,58 @@ a.editorial-index-row:hover {
     align-self: start;
   }
 }
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.share-target {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-size: 0.8rem;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.share-button:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.share-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.share-feedback {
+  flex-basis: 100%;
+  min-height: 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.download-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}

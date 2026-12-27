@@ -2,9 +2,17 @@ import { ArrowRight } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
 import { ArticleBody } from "~/components/article-body";
 import { SourceList } from "~/components/source-list";
+import { ShareActions } from "~/components/share-actions";
+import { DownloadLink } from "~/components/download-link";
 import { getPreviewState } from "~/sanity/session.server";
 import { fetchArticle } from "~/services/content.server";
 import type { Article } from "~/lib/editorial-types";
+import {
+  canonicalUrl,
+  createArticleStructuredData,
+  serializeJsonLd,
+  socialMeta,
+} from "~/lib/seo";
 import type { Route } from "./+types/research.$slug";
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -13,9 +21,16 @@ export function meta({ loaderData }: Route.MetaArgs) {
       { title: "Research not found — igniise" },
       { name: "robots", content: "noindex" },
     ];
+  const title = `${loaderData.article.title} — igniise`;
   return [
-    { title: `${loaderData.article.title} — igniise` },
+    { title },
     { name: "description", content: loaderData.article.excerpt },
+    ...socialMeta({
+      title,
+      description: loaderData.article.excerpt,
+      path: `/research/${loaderData.article.slug}`,
+      origin: process.env.APP_ORIGIN || "http://localhost:5050",
+    }),
     ...(loaderData.preview
       ? [{ name: "robots", content: "noindex, nofollow" }]
       : []),
@@ -40,6 +55,17 @@ export function ArticleView({
   return (
     <main id="main-content">
       <article>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(
+              createArticleStructuredData(
+                article,
+                process.env.APP_ORIGIN || "http://localhost:5050",
+              ),
+            ),
+          }}
+        />
         <header className="article-hero">
           <div className="reading-container">
             <p className="eyebrow">
@@ -77,6 +103,15 @@ export function ArticleView({
             >
               Request a correction <ArrowRight aria-hidden="true" />
             </Link>
+            <ShareActions
+              url={canonicalUrl(
+                `/${article.section}/${article.slug}`,
+                process.env.APP_ORIGIN || "http://localhost:5050",
+              )}
+            />
+            {article.executiveBrief && (
+              <DownloadLink file={article.executiveBrief} />
+            )}
           </aside>
           <div className="article-content">
             <section

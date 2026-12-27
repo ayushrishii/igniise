@@ -29,6 +29,10 @@ export function getArticleBySlug(slug: string) {
   );
 }
 
+export function getInvestigations() {
+  return investigations;
+}
+
 export function getInvestigationBySlug(slug: string) {
   return (
     investigations.find((investigation) => investigation.slug === slug) ?? null

@@ -3,6 +3,7 @@ import {
   getArticlesBySection,
   getForthcomingBySection,
   getInvestigationBySlug,
+  getInvestigations,
 } from "~/lib/editorial";
 import type {
   Article,
@@ -32,7 +33,8 @@ const articleSelection = `{
   requiresSources,
   illustrative,
   "sources": sources[]->{ "id": sourceId, title, publisher, publicationDate, accessedAt, url, sourceType, supportedClaimIds, classification, limitations },
-  "investigationSlug": investigation->slug.current
+  "investigationSlug": investigation->slug.current,
+  "executiveBrief": executiveBrief{ "url": asset->url, "originalFilename": asset->originalFilename, "size": asset->size }
 }`;
 
 const investigationSelection = `{
@@ -55,7 +57,8 @@ const investigationSelection = `{
   breakpointConsiderations,
   "verdicts": verdicts[]{ "id": verdictId, decision, rationale, conditions, failedBeliefs, remainingUnknowns, reopeningEvidence, date },
   "relatedArticleSlugs": relatedArticles[]->slug.current,
-  forthcomingInstallments
+  forthcomingInstallments,
+  "executiveBrief": executiveBrief{ "url": asset->url, "originalFilename": asset->originalFilename, "size": asset->size }
 }`;
 
 function isSanityEnabled() {
@@ -92,6 +95,15 @@ export async function fetchArticle(
   return getSanityClient(preview).fetch(
     `*[_type == "article" && slug.current == $slug && (publicationStatus in ["published", "revised"] || $preview)][0] ${articleSelection}`,
     { slug, preview },
+  );
+}
+
+export async function fetchInvestigations(
+  preview = false,
+): Promise<Investigation[]> {
+  if (!isSanityEnabled()) return getInvestigations();
+  return getSanityClient(preview).fetch(
+    `*[_type == "investigation"] | order(number asc) ${investigationSelection}`,
   );
 }
 

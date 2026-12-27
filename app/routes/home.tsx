@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowRight, FileDown } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
 import { PowerMosaic } from "../components/power-mosaic";
+import { DownloadLink } from "~/components/download-link";
 import { getPreviewState } from "~/sanity/session.server";
 import {
   fetchArticles,
@@ -89,6 +90,9 @@ export default function Home() {
               <Link to={investigationUrl} className="text-link text-link-light">
                 Enter the investigation room <ArrowRight aria-hidden="true" />
               </Link>
+              {investigation.executiveBrief && (
+                <DownloadLink file={investigation.executiveBrief} />
+              )}
             </div>
             <dl className="investigation-state">
               <div>

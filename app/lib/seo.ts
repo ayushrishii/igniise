@@ -1,0 +1,65 @@
+import type { Article } from "./editorial-types";
+
+export function canonicalUrl(path: string, origin: string) {
+  return new URL(path, origin).toString();
+}
+
+export function socialMeta({
+  title,
+  description,
+  path,
+  origin,
+  image,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  origin: string;
+  image?: string;
+}) {
+  const url = canonicalUrl(path, origin);
+  return [
+    {
+      property: "og:type",
+      content:
+        path.includes("/research/") || path.includes("/sovereign-builder/")
+          ? "article"
+          : "website",
+    },
+    { property: "og:site_name", content: "igniise" },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:url", content: url },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    ...(image
+      ? [
+          { property: "og:image", content: image },
+          { name: "twitter:image", content: image },
+        ]
+      : []),
+    { tagName: "link", rel: "canonical", href: url },
+  ];
+}
+
+export function serializeJsonLd(value: unknown) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+export function createArticleStructuredData(article: Article, origin: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt || article.publishedAt,
+    author: { "@type": "Person", name: "Ayush Rishi" },
+    publisher: { "@type": "Person", name: "Ayush Rishi" },
+    mainEntityOfPage: canonicalUrl(
+      `/${article.section}/${article.slug}`,
+      origin,
+    ),
+  };
+}

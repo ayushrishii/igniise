@@ -3,6 +3,7 @@ import {
   getArticleBySlug,
   getArticlesBySection,
   getInvestigationBySlug,
+  getInvestigations,
   getPublicationIssues,
 } from "./editorial";
 
@@ -31,6 +32,12 @@ describe("editorial content", () => {
       ),
     ).toBe(true);
     expect(investigation?.relatedArticleSlugs).toContain("the-mandate");
+  });
+
+  it("lists the available investigations for discovery and feeds", () => {
+    expect(
+      getInvestigations().map((investigation) => investigation.slug),
+    ).toContain("powering-intelligence");
   });
 
   it("flags missing countercases and source requirements before publication", () => {

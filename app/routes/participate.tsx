@@ -12,6 +12,7 @@ import {
   Honeypot,
   SubmitButton,
 } from "~/components/form-primitives";
+import { AnalyticsEvent } from "~/components/analytics";
 import { PageHeader } from "~/components/page-header";
 import { parseParticipation } from "~/lib/forms";
 import { isSameOriginMutation } from "~/lib/security";
@@ -171,6 +172,7 @@ export default function Participate() {
         </div>
         {sent ? (
           <div className="form-success" role="status" tabIndex={-1}>
+            <AnalyticsEvent name="Participation Submitted" />
             <p className="eyebrow">Contribution received</p>
             <h2>Thank you for improving the work.</h2>
             <p>

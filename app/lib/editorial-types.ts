@@ -6,6 +6,12 @@ export type PublicationStatus =
 export type EvidenceClassification =
   "Observed" | "Reported" | "Estimated" | "Assumed" | "Disputed";
 
+export interface DownloadableFile {
+  url: string;
+  originalFilename?: string;
+  size?: number;
+}
+
 export interface Source {
   id: string;
   title: string;
@@ -45,6 +51,7 @@ export interface Article {
   requiresSources: boolean;
   investigationSlug?: string;
   illustrative: boolean;
+  executiveBrief?: DownloadableFile | null;
 }
 
 export interface ThesisClaim {
@@ -127,4 +134,5 @@ export interface Investigation {
   verdicts: VerdictVersion[];
   relatedArticleSlugs: string[];
   forthcomingInstallments: { title: string; description: string }[];
+  executiveBrief?: DownloadableFile | null;
 }
