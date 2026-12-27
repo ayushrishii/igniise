@@ -1,0 +1,16 @@
+.worktrees/
+node_modules/
+dist/
+build/
+.react-router/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+data/*.sqlite
+data/*.sqlite-*
