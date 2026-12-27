@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.setExtraHTTPHeaders({
+    "x-forwarded-for": `e2e-${Date.now()}-${Math.random()}`,
+  });
+});
+
 test("subscription preferences are visible and unconfigured delivery is observable", async ({
   page,
 }) => {

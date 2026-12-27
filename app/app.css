@@ -899,7 +899,7 @@ a.editorial-index-row:hover {
 }
 
 .is-forthcoming {
-  opacity: 0.78;
+  border-style: dashed;
 }
 
 .empty-state {
@@ -1242,7 +1242,8 @@ a.editorial-index-row:hover {
   font-size: 1.1rem;
 }
 
-.investigation-module-dark .module-heading > p:last-child {
+.investigation-module-dark .module-heading > p:last-child,
+.investigation-module-dark .index-number {
   color: var(--color-blue-soft);
 }
 
