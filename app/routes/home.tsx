@@ -1,6 +1,13 @@
 import { ArrowDownRight, ArrowRight, FileDown } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useLoaderData } from "react-router";
 import { PowerMosaic } from "../components/power-mosaic";
+import { getPreviewState } from "~/sanity/session.server";
+import {
+  fetchArticles,
+  fetchForthcoming,
+  fetchInvestigation,
+} from "~/services/content.server";
+import type { Route } from "./+types/home";
 
 export function meta() {
   return [
@@ -13,7 +20,28 @@ export function meta() {
   ];
 }
 
+export async function loader({ request }: Route.LoaderArgs) {
+  const { preview } = await getPreviewState(request);
+  const [investigation, research, essays, forthcomingEssays] =
+    await Promise.all([
+      fetchInvestigation("powering-intelligence", preview),
+      fetchArticles("research", preview),
+      fetchArticles("sovereign-builder", preview),
+      fetchForthcoming("sovereign-builder", preview),
+    ]);
+  if (!investigation)
+    throw new Response("Active investigation unavailable", { status: 503 });
+  return {
+    investigation,
+    latestResearch: research[0] ?? null,
+    latestEssay: essays[0] ?? forthcomingEssays[0] ?? null,
+  };
+}
+
 export default function Home() {
+  const { investigation, latestResearch, latestEssay } =
+    useLoaderData<typeof loader>();
+  const investigationUrl = `/investigations/${investigation.slug}`;
   return (
     <main id="main-content">
       <section className="hero-grid grid-lines">
@@ -30,7 +58,7 @@ export default function Home() {
           </p>
           <div className="split-actions">
             <Link
-              to="/investigations/powering-intelligence"
+              to={investigationUrl}
               className="split-action split-action-primary"
             >
               Inspect the investigation <ArrowRight aria-hidden="true" />
@@ -47,44 +75,33 @@ export default function Home() {
         <div className="site-container">
           <div className="section-topline">
             <p className="eyebrow">Currently under investigation</p>
-            <span className="status-dot">Evidence gathering</span>
+            <span className="status-dot">{investigation.status}</span>
           </div>
           <div className="investigation-grid">
             <div>
               <p className="font-mono text-sm text-blue-soft">
-                Investigation 001
+                Investigation {investigation.number}
               </p>
-              <h2 id="active-title">Powering Intelligence</h2>
+              <h2 id="active-title">{investigation.title}</h2>
               <p className="decision-question">
-                Can a hypothetical Alberta AI-data-centre project attract
-                private debt and equity without relying on heroic assumptions?
+                {investigation.decisionQuestion}
               </p>
-              <Link
-                to="/investigations/powering-intelligence"
-                className="text-link text-link-light"
-              >
+              <Link to={investigationUrl} className="text-link text-link-light">
                 Enter the investigation room <ArrowRight aria-hidden="true" />
               </Link>
             </div>
             <dl className="investigation-state">
               <div>
                 <dt>Working conviction</dt>
-                <dd>
-                  Demand alone does not make the project investable. Power
-                  delivery, tenant quality, and construction discipline
-                  determine whether capital can enter safely.
-                </dd>
+                <dd>{investigation.workingConviction}</dd>
               </div>
               <div>
                 <dt>Current verdict</dt>
-                <dd>Unallocated—not yet ready for capital.</dd>
+                <dd>{investigation.currentVerdict}</dd>
               </div>
               <div>
                 <dt>Next unresolved question</dt>
-                <dd>
-                  What separates announced power capacity from power that can
-                  actually be delivered to the project?
-                </dd>
+                <dd>{investigation.nextUnresolvedQuestion}</dd>
               </div>
             </dl>
           </div>
@@ -109,24 +126,23 @@ export default function Home() {
           </Link>
         </div>
         <div className="index-list">
-          <Link
-            to="/investigations/powering-intelligence#mandate"
-            className="index-row group"
-          >
-            <span className="index-number">/0.1</span>
-            <span>
-              <span className="row-kicker">The mandate</span>
-              <strong>
-                Why power-constrained AI infrastructure is worth underwriting
-              </strong>
-            </span>
-            <span className="row-state">Active</span>
-            <ArrowRight aria-hidden="true" />
-          </Link>
-          <Link
-            to="/investigations/powering-intelligence#ledger"
-            className="index-row group"
-          >
+          {latestResearch && (
+            <Link
+              to={`/research/${latestResearch.slug}`}
+              className="index-row group"
+            >
+              <span className="index-number">/0.1</span>
+              <span>
+                <span className="row-kicker">
+                  Latest research memo · {latestResearch.publishedAt}
+                </span>
+                <strong>{latestResearch.title}</strong>
+              </span>
+              <span className="row-state">Published</span>
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          )}
+          <Link to={`${investigationUrl}#ledger`} className="index-row group">
             <span className="index-number">/0.2</span>
             <span>
               <span className="row-kicker">The bottleneck</span>
@@ -135,10 +151,7 @@ export default function Home() {
             <span className="row-state">Unresolved</span>
             <ArrowRight aria-hidden="true" />
           </Link>
-          <Link
-            to="/investigations/powering-intelligence#ledger"
-            className="index-row group"
-          >
+          <Link to={`${investigationUrl}#ledger`} className="index-row group">
             <span className="index-number">/0.3</span>
             <span>
               <span className="row-kicker">The customer</span>
@@ -160,16 +173,22 @@ export default function Home() {
             projected utilization.
           </p>
           <Link
-            to="/investigations/powering-intelligence#assumptions"
+            to={`${investigationUrl}#assumptions`}
             className="text-link text-link-light"
           >
             Inspect the assumption log <ArrowRight aria-hidden="true" />
           </Link>
         </div>
         <div className="editorial-panel">
-          <p className="eyebrow">The Sovereign Builder · In preparation</p>
+          <p className="eyebrow">
+            The Sovereign Builder ·{" "}
+            {latestEssay?.publicationStatus === "published"
+              ? "Latest essay"
+              : "In preparation"}
+          </p>
           <h2>
-            Why I’m Building an Investment Office Before I Have the Capital
+            {latestEssay?.title ??
+              "Sovereign Builder essays are in preparation"}
           </h2>
           <p>
             A developing doctrine of career capital, trust, origination, and
@@ -204,7 +223,7 @@ export default function Home() {
               Challenge an assumption <ArrowRight aria-hidden="true" />
             </Link>
             <Link
-              to="/investigations/powering-intelligence#breakpoint"
+              to={`${investigationUrl}#breakpoint`}
               className="split-action"
             >
               <FileDown aria-hidden="true" /> View static exhibit

@@ -50,10 +50,14 @@ for (const article of articles) {
     readingMinutes: article.readingMinutes ?? undefined,
     supportingArguments: article.supportingArguments,
     unresolvedRisk: article.unresolvedRisk,
-    body: article.body.flatMap((section) => [
-      { ...block(section.heading), style: "h2" },
-      ...section.paragraphs.map(block),
-    ]),
+    body: article.body.flatMap((section) =>
+      "heading" in section
+        ? [
+            { ...block(section.heading), style: "h2" },
+            ...section.paragraphs.map(block),
+          ]
+        : [],
+    ),
     countercase: article.countercase,
     openItems: article.openItems,
     nextAction: article.nextAction,

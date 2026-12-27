@@ -1,3 +1,5 @@
+import type { PortableTextBlock } from "@portabletext/types";
+
 export type EditorialSection = "research" | "sovereign-builder";
 export type PublicationStatus =
   "draft" | "forthcoming" | "published" | "revised";
@@ -35,7 +37,7 @@ export interface Article {
   readingMinutes: number | null;
   supportingArguments: string[];
   unresolvedRisk: string;
-  body: EditorialBlock[];
+  body: EditorialBlock[] | PortableTextBlock[];
   countercase: string;
   openItems: string[];
   nextAction: string;

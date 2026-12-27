@@ -21,6 +21,7 @@
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "@oddbird/popover-polyfill": "^0.7.3",
     "@portabletext/react": "^8.0.3",
+    "@portabletext/types": "^4.0.3",
     "@react-router/node": "^8.5.5",
     "@react-router/serve": "^8.5.5",
     "@sanity/client": "^8.18.0",
