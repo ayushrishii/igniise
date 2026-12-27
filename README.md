@@ -31,6 +31,8 @@ The editorial model is designed for Sanity, with embedded Studio and authenticat
 
 Copy `.env.example` to `.env` and supply the provider values locally. Never commit `.env`. Without provider credentials, the public reading experience uses the explicitly labelled local editorial dataset and subscription/delivery actions report their configuration state rather than simulating success.
 
+The embedded Studio is available at `/studio` after configuration. To import the handover working copy as unpublished drafts, add a temporary editor token and run `npm run seed:sanity`. Review every item before publishing; the seed command does not publish research.
+
 ## Editorial rules
 
 Material claims require dated sources or an explicit assumption label. Substantial research includes a countercase. Corrections and material revisions remain visible. Hypothetical exhibits are identified as hypothetical and do not represent a live project or personalized investment advice.
