@@ -6,21 +6,16 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
-
+import "@fontsource-variable/instrument-sans";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import type { Route } from "./+types/root";
 import "./app.css";
+import { SiteHeader } from "./components/site-header";
+import { SiteFooter } from "./components/site-footer";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -42,31 +37,45 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <div className="min-h-dvh bg-paper text-ink">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <SiteHeader />
+      <Outlet />
+      <SiteFooter />
+    </div>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
+  let message = "Something went wrong";
+  let details = "The page could not be loaded. Return home or try again.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
+    message =
+      error.status === 404 ? "404 · Page not found" : `${error.status} · Error`;
     details =
       error.status === 404
-        ? "The requested page could not be found."
+        ? "This destination does not exist or has not been published."
         : error.statusText || details;
-  } else if (import.meta.env.DEV && error && error instanceof Error) {
+  } else if (import.meta.env.DEV && error instanceof Error) {
     details = error.message;
     stack = error.stack;
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
+    <main id="main-content" className="site-container min-h-dvh py-24">
+      <p className="eyebrow">igniise.</p>
+      <h1 className="mt-6 text-5xl tracking-[-0.05em]">{message}</h1>
+      <p className="mt-6 max-w-prose text-lg text-muted">{details}</p>
+      <a href="/" className="text-link mt-8">
+        Return home
+      </a>
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
+        <pre className="mt-8 overflow-x-auto border border-line p-4 text-xs">
           <code>{stack}</code>
         </pre>
       )}

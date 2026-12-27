@@ -1,0 +1,63 @@
+# igniise Design System
+
+## Direction
+
+**Technical editorialism with visible thinking.** The interface combines tile.pt's exposed modular grid, electric cobalt, off-white/near-black polarity, oversized lowercase grotesk type, split rectangular controls, and tiled vector compositions with the indexed information rows and evidence discipline documented in VoltAgent's Palantir design analysis. All artwork and composition are original to igniise.
+
+The homepage leads with the active question. Motion explains relationships among power, capital, evidence, and judgment; it never substitutes for research activity.
+
+## Tokens
+
+### Color
+
+- `paper`: warm-neutral off-white, primary reading canvas.
+- `ink`: cool near-black, primary type and dark canvas.
+- `cobalt`: vivid electric blue, primary action and vector field; keep below roughly 10% of most reading views.
+- `line`: low-contrast structural rules; interactive boundaries use a darker token.
+- `muted`: secondary text with at least 4.5:1 body contrast.
+- Evidence states pair text/icons with color: observed, reported, estimated, assumed, disputed.
+
+Colors are implemented as OKLCH primitives, then semantic and component tokens. Pure black and pure white are not used.
+
+### Typography
+
+- Display/body: Instrument Sans Variable, locally bundled under its SIL Open Font License.
+- Metadata/evidence IDs: IBM Plex Mono, locally bundled under its SIL Open Font License.
+- Hero: fluid 3.4–7.5rem, weight 450, line-height 0.95, negative tracking.
+- Section display: fluid 2.5–5rem, line-height 1.
+- Body: 16–20px, line-height 1.55–1.7, reading measure 65–72ch.
+- Metadata: 12–14px; never rely on uppercase alone to convey meaning.
+
+### Geometry and depth
+
+- Mobile-first twelve-column conceptual grid; visible hairlines on expressive surfaces, quiet reading surfaces for articles.
+- Square to 4px corners. Split buttons share a boundary and invert on hover/focus.
+- Depth comes from surface polarity and layered vector tiles, not card shadows or glassmorphism.
+- Spacing follows 4/8px increments. Reading content remains visually quieter than the homepage.
+
+## Components
+
+- Header: one semantic navigation tree, native popover on narrow screens, inline when the row fits, `aria-current` on the active route.
+- Indexed rows: decision-led title, category, date/status, and a directional action; full-row keyboard destination.
+- Evidence badges: persistent text labels with accessible contrast.
+- Forms: persistent labels, native constraints plus server validation, error summary/focus management, and live submission feedback.
+- Investigation modules: mandate, ledger, assumptions, capital stack, breakpoint, and verdict use distinct document sections rather than nested cards.
+- Downloads: real file destinations only, with file type and size when known.
+
+## Motion
+
+- Interactive responses use 160–240ms ease-out transforms/opacity.
+- Decorative vector layers may use bounded pointer and scroll transforms; semantic content stays in the DOM.
+- No autoplaying carousel or persistent decorative motion. Reduced-motion users receive static vector compositions and non-spatial color transitions.
+- Focus outlines remain unclipped and visible. Menus use native light dismiss/Escape behavior.
+
+## Responsive behavior
+
+- 375px: single column, full-width split actions, compact popover navigation, 48px minimum form/action targets, no horizontal page scroll.
+- 768px: two-column editorial rows where readable.
+- 1024px: split hero and investigation dashboard.
+- 1440px: twelve-column grid and large display type; content container caps at 1600px.
+
+## Guardrails
+
+Do not invent reader metrics, testimonials, live-project status, or research conclusions. Do not use decorative motion to imply activity. Do not ship empty links, fake downloads, generic gradient hero treatments, emoji icons, or unreviewed interactive financial models.
