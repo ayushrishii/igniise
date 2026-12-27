@@ -39,4 +39,4 @@ For Resend, verify a sending domain, configure the from/recipient addresses and 
 
 Material claims require dated sources or an explicit assumption label. Substantial research includes a countercase. Corrections and material revisions remain visible. Hypothetical exhibits are identified as hypothetical and do not represent a live project or personalized investment advice.
 
-See `DESIGN.md` for the visual system and `igniise_MVP_Product_Handover.md` for the product definition.
+See `DESIGN.md` for the visual system, `docs/OPERATIONS.md` for architecture, provider setup, editorial workflows, security, and verification, and `igniise_MVP_Product_Handover.md` for the product definition.
