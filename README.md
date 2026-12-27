@@ -33,6 +33,8 @@ Copy `.env.example` to `.env` and supply the provider values locally. Never comm
 
 The embedded Studio is available at `/studio` after configuration. To import the handover working copy as unpublished drafts, add a temporary editor token and run `npm run seed:sanity`. Review every item before publishing; the seed command does not publish research.
 
+For Resend, verify a sending domain, configure the from/recipient addresses and a random `TOKEN_SECRET`, then run `npm run setup:resend`. The script prints the two Topic IDs to place in `.env`. Resend provides exportable global contacts, delivery analytics, and topic-level subscription state. Real email acceptance requires provider credentials; the unconfigured local site deliberately reports unavailable delivery.
+
 ## Editorial rules
 
 Material claims require dated sources or an explicit assumption label. Substantial research includes a countercase. Corrections and material revisions remain visible. Hypothetical exhibits are identified as hypothetical and do not represent a live project or personalized investment advice.

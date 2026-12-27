@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "seed:sanity": "tsx scripts/seed-sanity.ts",
+    "seed:sanity": "tsx --env-file=.env scripts/seed-sanity.ts",
+    "setup:resend": "tsx --env-file=.env scripts/setup-resend.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
