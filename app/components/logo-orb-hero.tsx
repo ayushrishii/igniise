@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createOrbGeometry } from "~/lib/logo-orb/geometry";
+import { themedOrbPalette } from "~/lib/logo-orb/palette";
 import {
   createOrbController,
   type OrbController,
@@ -35,9 +36,16 @@ export function LogoOrbHero({
     let renderer: OrbRenderer | null = null;
     let controller: OrbController | null = null;
     let observer: ResizeObserver | undefined;
+    let visibilityObserver: IntersectionObserver | undefined;
     const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
     const onMotionPreferenceChange = () =>
       controller?.setReducedMotion(motionPreference.matches);
+    const onThemeChange = () => {
+      if (root.current) {
+        renderer?.setPalette(themedOrbPalette(root.current, tone));
+        controller?.resize();
+      }
+    };
     setFallback(false);
     setReady(false);
 
@@ -56,6 +64,8 @@ export function LogoOrbHero({
           setFallback(true);
           return;
         }
+        onThemeChange();
+        document.addEventListener("themechange", onThemeChange);
         controller = createOrbController(element, renderer, {
           paused,
           reducedMotion: motionPreference.matches,
@@ -64,6 +74,11 @@ export function LogoOrbHero({
         controller.start();
         observer = new ResizeObserver(() => controller?.resize());
         observer.observe(root.current);
+        visibilityObserver = new IntersectionObserver(
+          ([entry]) => controller?.setVisible(entry?.isIntersecting ?? true),
+          { rootMargin: "200px" },
+        );
+        visibilityObserver.observe(root.current);
         motionPreference.addEventListener("change", onMotionPreferenceChange);
         setReady(true);
       } catch {
@@ -75,7 +90,9 @@ export function LogoOrbHero({
     return () => {
       active = false;
       observer?.disconnect();
+      visibilityObserver?.disconnect();
       motionPreference.removeEventListener("change", onMotionPreferenceChange);
+      document.removeEventListener("themechange", onThemeChange);
       controller?.dispose();
       controllerRef.current = null;
       renderer?.dispose();

@@ -8,11 +8,7 @@ import {
 } from "./geometry";
 import type { RasterizedLogo } from "./types";
 
-function fakeRaster(
-  red: number,
-  green: number,
-  blue: number,
-): RasterizedLogo {
+function fakeRaster(red: number, green: number, blue: number): RasterizedLogo {
   const width = 64;
   const height = 32;
   const pixels = new Uint8ClampedArray(width * height * 4);
@@ -35,9 +31,10 @@ describe("logo orb geometry", () => {
     expect(first).toEqual(second);
     expect(first).toHaveLength(36_000);
     for (let i = 0; i < first.length; i += 3) {
-      expect(
-        Math.hypot(first[i]!, first[i + 1]!, first[i + 2]!),
-      ).toBeCloseTo(1, 5);
+      expect(Math.hypot(first[i]!, first[i + 1]!, first[i + 2]!)).toBeCloseTo(
+        1,
+        5,
+      );
     }
   });
 
@@ -114,9 +111,9 @@ describe("logo orb geometry", () => {
       { rasterize, logoColorSource: "uniform" },
     );
     const logoColourOffset = 12_000 * 4;
-    expect(coloured.colours.slice(logoColourOffset, logoColourOffset + 4)).toEqual(
-      new Float32Array([51 / 255, 102 / 255, 204 / 255, 1]),
-    );
+    expect(
+      coloured.colours.slice(logoColourOffset, logoColourOffset + 4),
+    ).toEqual(new Float32Array([51 / 255, 102 / 255, 204 / 255, 1]));
     expect(
       Array.from(uniform.colours.slice(logoColourOffset, logoColourOffset + 4)),
     ).toEqual([1, 1, 1, 1]);

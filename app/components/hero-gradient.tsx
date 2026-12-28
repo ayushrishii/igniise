@@ -1,12 +1,12 @@
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-export function HeroGradient() {
-  const [paused, setPaused] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+interface HeroGradientProps {
+  paused: boolean;
+  onPausedChange: (paused: boolean) => void;
+}
+
+export function HeroGradient({ paused, onPausedChange }: HeroGradientProps) {
   const root = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const target = useRef({ x: 0.7, y: 0.45 });
@@ -32,7 +32,7 @@ export function HeroGradient() {
       if (root.current)
         root.current.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
       if (grid.current && moved.current) {
-        const mask = `radial-gradient(circle 180px at ${(current.current.x * 100).toFixed(1)}% ${(current.current.y * 100).toFixed(1)}%, black 0%, transparent 100%)`;
+        const mask = `radial-gradient(circle 180px at ${(current.current.x * 100).toFixed(1)}%, ${(current.current.y * 100).toFixed(1)}%, black 0%, transparent 100%)`;
         grid.current.style.maskImage = mask;
         grid.current.style.setProperty("-webkit-mask-image", mask);
       }
@@ -47,18 +47,20 @@ export function HeroGradient() {
   }, [paused]);
 
   return (
-    <div className="hero-gradient" data-paused={paused}>
-      <div ref={root} className="fluid-layer" aria-hidden="true" />
-      <div ref={grid} className="enhanced-grid" aria-hidden="true" />
+    <>
+      <div className="hero-gradient" data-paused={paused}>
+        <div ref={root} className="fluid-layer" aria-hidden="true" />
+        <div ref={grid} className="enhanced-grid" aria-hidden="true" />
+      </div>
       <button
         type="button"
         className="ambient-toggle"
-        onClick={() => setPaused((value) => !value)}
+        onClick={() => onPausedChange(!paused)}
         aria-label={paused ? "Play ambient motion" : "Pause ambient motion"}
       >
         {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         <span>{paused ? "Play ambient motion" : "Pause ambient motion"}</span>
       </button>
-    </div>
+    </>
   );
 }

@@ -123,7 +123,8 @@ export function createOrbController(
     const burst: OrbBurst = {
       direction,
       rotation: [0, 0],
-      spin: ((burstSequence % 2 === 0 ? 1 : -1) * (1.2 + (burstSequence % 5) * 0.17)),
+      spin:
+        (burstSequence % 2 === 0 ? 1 : -1) * (1.2 + (burstSequence % 5) * 0.17),
       startTime: activeTime,
       seed: (burstSequence * 0.61803398875) % 1,
       life: 1.8 + (burstSequence % 4) * 0.12,
@@ -145,7 +146,10 @@ export function createOrbController(
     const radius = Math.min(state.size[0] * 0.29, state.size[1] * 0.275);
     const centerX = state.size[0] * state.center[0];
     const centerY = state.size[1] * state.center[1];
-    return Math.hypot(state.pointer[0] - centerX, state.pointer[1] - centerY) < radius * 1.03;
+    return (
+      Math.hypot(state.pointer[0] - centerX, state.pointer[1] - centerY) <
+      radius * 1.03
+    );
   };
 
   const beginPulse = () => {
@@ -208,7 +212,8 @@ export function createOrbController(
     pitch = Math.max(-1.45, Math.min(1.45, pitch + pitchDelta));
     idleYaw = yaw;
     velocityYaw += (clampAngularVelocity(yawDelta / dt) - velocityYaw) * alpha;
-    velocityPitch += (clampAngularVelocity(pitchDelta / dt) - velocityPitch) * alpha;
+    velocityPitch +=
+      (clampAngularVelocity(pitchDelta / dt) - velocityPitch) * alpha;
     lastX = x;
     lastY = y;
     lastPointerTime = event.timeStamp;
@@ -274,7 +279,8 @@ export function createOrbController(
     const pointerAlpha = exponentialAlpha(dt, 0.045);
     state.pointer[0] += (targetPointerX - state.pointer[0]) * pointerAlpha;
     state.pointer[1] += (targetPointerY - state.pointer[1]) * pointerAlpha;
-    state.pointer[2] += (targetPointerActive - state.pointer[2]) * exponentialAlpha(dt, 0.1);
+    state.pointer[2] +=
+      (targetPointerActive - state.pointer[2]) * exponentialAlpha(dt, 0.1);
 
     if (inertiaYaw && inertiaPitch) {
       inertiaElapsed += delta;
@@ -305,13 +311,23 @@ export function createOrbController(
     state.rotation[1] = pitch;
     state.time = activeTime;
 
-    if (targetPointerActive > 0 && pointerInsideOrb() && activeTime >= nextRipple) {
+    if (
+      targetPointerActive > 0 &&
+      pointerInsideOrb() &&
+      activeTime >= nextRipple
+    ) {
       addImpact(directionAt(state.pointer[0], state.pointer[1]), 0.5);
       nextRipple = activeTime + 0.22;
     }
-    if (Math.hypot(velocityYaw, velocityPitch) > 0.5 && activeTime >= nextSpinBurst) {
+    if (
+      Math.hypot(velocityYaw, velocityPitch) > 0.5 &&
+      activeTime >= nextSpinBurst
+    ) {
       const angle = activeTime * 2.7;
-      addBurst([Math.cos(angle), Math.sin(activeTime * 1.3) * 0.35, Math.sin(angle)], 0.45);
+      addBurst(
+        [Math.cos(angle), Math.sin(activeTime * 1.3) * 0.35, Math.sin(angle)],
+        0.45,
+      );
       nextSpinBurst = activeTime + 0.14;
     }
 
@@ -325,7 +341,9 @@ export function createOrbController(
     if (pulseGenerator) {
       pulseElapsed += delta;
       const result = pulseGenerator.next(pulseElapsed);
-      state.pulse = result.done ? 0 : 2 * (result.value < 0.5 ? result.value : 1 - result.value);
+      state.pulse = result.done
+        ? 0
+        : 2 * (result.value < 0.5 ? result.value : 1 - result.value);
       if (result.done) pulseGenerator = null;
     } else {
       state.pulse = 0;

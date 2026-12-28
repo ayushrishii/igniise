@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowRight, FileDown } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link, useLoaderData } from "react-router";
 import logoRaw from "../../assets/brand/logo-icon.svg?raw";
 import { LogoOrbHero } from "~/components/logo-orb-hero";
@@ -45,11 +46,22 @@ export async function loader({ request }: Route.LoaderArgs) {
 export default function Home() {
   const { investigation, latestResearch, latestEssay } =
     useLoaderData<typeof loader>();
+  const [ambientPaused, setAmbientPaused] = useState(false);
+  useEffect(() => {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setAmbientPaused(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
   const investigationUrl = `/investigations/${investigation.slug}`;
   return (
     <main id="main-content">
       <section className="hero-grid grid-lines">
-        <HeroGradient />
+        <HeroGradient
+          paused={ambientPaused}
+          onPausedChange={setAmbientPaused}
+        />
         <div className="hero-copy">
           <p className="eyebrow">An open investment office · Alberta, Canada</p>
           <h1>
@@ -85,7 +97,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <LogoOrbHero logoSvgRaw={logoRaw} />
+        <LogoOrbHero logoSvgRaw={logoRaw} paused={ambientPaused} />
       </section>
 
       <section className="active-investigation" aria-labelledby="active-title">

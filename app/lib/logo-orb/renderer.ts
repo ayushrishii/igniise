@@ -25,7 +25,8 @@ function compileShader(
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    const message = gl.getShaderInfoLog(shader) ?? "Orb shader compilation failed";
+    const message =
+      gl.getShaderInfoLog(shader) ?? "Orb shader compilation failed";
     gl.deleteShader(shader);
     throw new Error(message);
   }
@@ -45,7 +46,8 @@ function createProgram(gl: WebGLRenderingContext): {
   gl.attachShader(program, fragment);
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    const message = gl.getProgramInfoLog(program) ?? "Orb shader linking failed";
+    const message =
+      gl.getProgramInfoLog(program) ?? "Orb shader linking failed";
     gl.deleteProgram(program);
     gl.deleteShader(vertex);
     gl.deleteShader(fragment);
@@ -93,7 +95,8 @@ export function createOrbRenderer(
   ];
   const uniforms = new Map<string, WebGLUniformLocation | null>();
   const uniform = (name: string) => {
-    if (!uniforms.has(name)) uniforms.set(name, gl.getUniformLocation(program, name));
+    if (!uniforms.has(name))
+      uniforms.set(name, gl.getUniformLocation(program, name));
     return uniforms.get(name) ?? null;
   };
   const impactValues = new Float32Array(16);

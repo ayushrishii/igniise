@@ -52,10 +52,7 @@ export function screenToSphereDirection(
   center: Vec2,
   rotation: Vec2,
 ): Vec3 {
-  const radius = Math.max(
-    0.001,
-    Math.min(size[0] * 0.29, size[1] * 0.275),
-  );
+  const radius = Math.max(0.001, Math.min(size[0] * 0.29, size[1] * 0.275));
   let localX = (x - size[0] * center[0]) / radius;
   let localY = (y - size[1] * center[1]) / radius;
   const planarLength = Math.hypot(localX, localY);

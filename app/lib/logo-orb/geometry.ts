@@ -37,7 +37,11 @@ export function parseSvgViewBox(svgRaw: string): {
   );
   if (match) {
     const [x, y, width, height] = match.slice(1).map(Number);
-    if ([x, y, width, height].every(Number.isFinite) && width > 0 && height > 0) {
+    if (
+      [x, y, width, height].every(Number.isFinite) &&
+      width > 0 &&
+      height > 0
+    ) {
       return { x, y, width, height };
     }
   }
