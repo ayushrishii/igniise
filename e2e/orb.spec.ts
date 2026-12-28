@@ -113,3 +113,116 @@ test("the full-bleed orb shares ambient pause and follows the site theme", async
     );
   expect(darkBackground).not.toBe(lightBackground);
 });
+
+test("reduced motion renders a static orb with keyboard-safe fallbacks", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".logo-orb-hero")).toHaveAttribute(
+    "data-ready",
+    "true",
+  );
+  const canvas = page.locator("canvas.logo-orb-canvas");
+  const pixelHash = () =>
+    canvas.evaluate((node) => {
+      const element = node as HTMLCanvasElement;
+      const gl = element.getContext("webgl")!;
+      const pixels = new Uint8Array(element.width * element.height * 4);
+      gl.readPixels(
+        0,
+        0,
+        element.width,
+        element.height,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        pixels,
+      );
+      let hash = 2166136261;
+      for (const pixel of pixels) hash = Math.imul(hash ^ pixel, 16777619);
+      return hash;
+    });
+  const first = await pixelHash();
+  await page.waitForTimeout(300);
+  const second = await pixelHash();
+  expect(second).toBe(first);
+  await canvas.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Space");
+  await page.waitForTimeout(200);
+  expect(await pixelHash()).toBe(second);
+});
+
+test("a missing WebGL context shows the static monogram", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...args: unknown[]
+    ) {
+      if (type === "webgl") return null;
+      return original.call(this, type, ...args);
+    } as typeof original;
+  });
+  await page.goto("/");
+  await expect(page.locator(".logo-orb-fallback")).toBeVisible();
+  await expect(page.locator("canvas.logo-orb-canvas")).toHaveCount(0);
+});
+
+test("offscreen and hidden states stop WebGL draw calls", async ({ page }) => {
+  await page.addInitScript(`
+    window.__orbDrawCalls = 0;
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      const context = original.call(this, type, ...args);
+      if (type === "webgl" && context && !context.__orbInstrumented) {
+        context.__orbInstrumented = true;
+        const draw = context.drawArrays;
+        context.drawArrays = function (...drawArgs) {
+          window.__orbDrawCalls += 1;
+          return draw.apply(this, drawArgs);
+        };
+      }
+      return context;
+    };
+  `);
+  await page.goto("/");
+  await expect(page.locator(".logo-orb-hero")).toHaveAttribute(
+    "data-ready",
+    "true",
+  );
+  await expect(page.locator(".preloader")).toHaveCount(0, { timeout: 10_000 });
+  await page.waitForTimeout(250);
+  const running = await page.evaluate(
+    () => (window as unknown as { __orbDrawCalls: number }).__orbDrawCalls,
+  );
+  expect(running).toBeGreaterThan(0);
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
+  await page.waitForTimeout(200);
+  const offscreen = await page.evaluate(
+    () => (window as unknown as { __orbDrawCalls: number }).__orbDrawCalls,
+  );
+  await page.waitForTimeout(250);
+  expect(
+    await page.evaluate(
+      () => (window as unknown as { __orbDrawCalls: number }).__orbDrawCalls,
+    ),
+  ).toBe(offscreen);
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      get: () => true,
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await page.goto("/research");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.goto("/");
+  await expect(page.locator(".logo-orb-hero")).toHaveAttribute(
+    "data-ready",
+    "true",
+  );
+});

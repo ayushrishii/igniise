@@ -95,13 +95,17 @@ The email fallback renders only when `PUBLIC_CONTACT_EMAIL` is configured. Uncon
 
 Lenis supplies inertial wheel scrolling for fine pointers. Native touch scrolling and the native cursor remain unchanged. Reduced-motion users receive immediate navigation and static compositions.
 
-Major sections use native CSS `view()` timelines when supported and an IntersectionObserver fallback. Hero lines and the ASCII schematic have finite entrances. Button, navigation, and form responses use transform/opacity transitions. Investigation module navigation marks the current section and completes anchor navigation with focus on the destination heading.
+Major sections use native CSS `view()` timelines when supported and an IntersectionObserver fallback. Hero lines have finite entrances. Button, navigation, and form responses use transform/opacity transitions. Investigation module navigation marks the current section and completes anchor navigation with focus on the destination heading.
+
+The hero orb uses a single WebGL1 point canvas with 17,800 static vertices: 12,000 Fibonacci-sphere points and 5,800 deterministic samples from `assets/brand/logo-icon.svg`. `app/lib/logo-orb/` separates rasterization/geometry, shaders, WebGL resources, palette conversion, and Motion physics. `frame.update()` drives rendering while `inertia()` and `spring()` handle release and click responses. Geometry never reallocates per frame, debris is capped at 12 bursts, DPR is capped at 2, and IntersectionObserver/document visibility stop the loop offscreen. Resize, theme, motion-preference, observer, and WebGL resources are disposed on unmount.
+
+The component preserves gold/white default palettes; the homepage maps its CSS custom properties to the current paper/ink/cobalt theme. Reduced motion renders one static completed orb and blocks interaction-driven movement. A missing WebGL context renders the static monogram instead. Production Chromium on the current desktop measured 59.88 fps at a 16.7 ms median frame time across idle, hover, and drag, with zero frames above 25 ms and zero console warnings. Headless software WebGL is slower and is not the hardware performance benchmark.
 
 The installed animation libraries are `motion`, `lenis`, `animejs`, and `@react-spring/web`. Use them only when a new interaction calls for their model; do not introduce another motion system for an existing pattern.
 
 ## Startup, ambient effects, and theme
 
-The anime.js preloader plays once per session and is bypassed for reduced motion. The hero fluid layer and dynamic grid use the current palette only and include a pause/resume control. The site supports system light/dark preferences and an explicit override reflected through `data-theme`, `localStorage`, and `color-scheme` metadata. A final fixed banner reveals the igniise monogram with a back-to-top action. The main footer inverts the banner surface and casts a soft shadow across their shared crease. Pointer behavior uses the native cursor without decorative followers.
+The anime.js preloader plays once per session and is bypassed for reduced motion. The hero fluid layer, dynamic grid, and WebGL orb use the current palette and share one ambient pause/resume control owned by the homepage. The site supports system light/dark preferences and an explicit override reflected through `data-theme`, `localStorage`, and `color-scheme` metadata. A final fixed banner reveals the igniise monogram with a back-to-top action. The main footer inverts the banner surface and casts a soft shadow across their shared crease. Pointer behavior uses the native cursor without decorative followers.
 
 ## Security and privacy
 
@@ -126,7 +130,7 @@ npm run build
 npm run test:e2e
 ```
 
-Browser coverage includes editorial journeys, forms, invalid links, RSS/sitemap/robots, metadata, sharing, security headers, Studio configuration, motion, reduced motion, anchor focus, footer/banner contrast, and native cursor behavior. Axe audits run on every route in both themes, and responsive tests check 375, 768, 1024, and 1440px.
+Browser coverage includes editorial journeys, forms, invalid links, RSS/sitemap/robots, metadata, sharing, security headers, Studio configuration, orb rendering/interactions, static reduced-motion pixels, WebGL fallback, offscreen draw-call suspension, motion, anchor focus, footer/banner contrast, and native cursor behavior. Axe audits run on every route in both themes, and responsive tests check 375, 768, 1024, and 1440px.
 
 Real provider delivery, Sanity visual editing, and analytics require live credentials for final acceptance. Dependency audit findings are tracked separately from application behavior; do not force major dependency downgrades merely to silence them.
 

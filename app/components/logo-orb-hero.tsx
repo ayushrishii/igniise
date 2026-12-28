@@ -28,6 +28,7 @@ export function LogoOrbHero({
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const controllerRef = useRef<OrbController | null>(null);
+  const pausedRef = useRef(paused);
   const [fallback, setFallback] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -46,8 +47,6 @@ export function LogoOrbHero({
         controller?.resize();
       }
     };
-    setFallback(false);
-    setReady(false);
 
     const initialize = async () => {
       if (!root.current || !canvas.current) return;
@@ -59,6 +58,8 @@ export function LogoOrbHero({
           logoColorSource,
         });
         if (!active) return;
+        setFallback(false);
+        setReady(false);
         renderer = createOrbRenderer(element, geometry, tone);
         if (!renderer) {
           setFallback(true);
@@ -67,7 +68,7 @@ export function LogoOrbHero({
         onThemeChange();
         document.addEventListener("themechange", onThemeChange);
         controller = createOrbController(element, renderer, {
-          paused,
+          paused: pausedRef.current,
           reducedMotion: motionPreference.matches,
         });
         controllerRef.current = controller;
@@ -100,6 +101,7 @@ export function LogoOrbHero({
   }, [logoAspectFix, logoColorSource, logoScale, logoSvgRaw, tone]);
 
   useEffect(() => {
+    pausedRef.current = paused;
     controllerRef.current?.setPaused(paused);
   }, [paused]);
 

@@ -48,9 +48,9 @@ Colors are implemented as OKLCH primitives, then semantic and component tokens. 
 
 - Interactive responses use 160–240ms ease-out transforms/opacity.
 - The supplied white monogram sits on a cobalt field in the header and favicon; do not recolor it for light backgrounds.
-- The ASCII schematic maps POWER → MANDATE → C-001/C-002/C-003 → VERDICT with aligned rows and actual evidence states.
-- Decorative ASCII layers may use bounded pointer and scroll transforms; semantic content stays in the DOM.
-- No autoplaying carousel or persistent decorative motion. Reduced-motion users receive static compositions and non-spatial color transitions.
+- The hero orb renders 12,000 Fibonacci-sphere points and 5,800 deterministic monogram points through one WebGL1 canvas. Semantic content and controls stay in the DOM; no particle nodes or SVG particle instances are created.
+- Orb entrance, breathing, hover dimples, shockwaves, drag inertia, and debris use Motion generators and a bounded frame loop. The full-bleed canvas follows the current paper/ink/cobalt theme, with readable copy above it and a shared ambient pause control.
+- Reduced-motion users receive a static orb without idle movement, ripples, inertia, or debris. WebGL-unavailable browsers receive the static monogram.
 - Focus outlines remain unclipped and visible. Menus use native light dismiss/Escape behavior.
 
 ## Startup, ambient effects, and theme
