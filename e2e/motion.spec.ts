@@ -1,10 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("the homepage has no cursor-following easter egg", async ({ page }) => {
+test("the homepage uses the native cursor without decorative followers", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/lenis-enabled/);
-  await expect(page.locator(".cursor-crab")).toHaveCount(0);
   await page.mouse.move(500, 350);
+  await expect(
+    page.locator(".cursor-root, .cursor-glass, .cursor-crab"),
+  ).toHaveCount(0);
   await expect(page.locator(".hero-line").first()).toBeVisible();
 });
 

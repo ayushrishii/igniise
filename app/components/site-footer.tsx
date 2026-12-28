@@ -3,7 +3,7 @@ import { BrandMark } from "./brand-mark";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-paper">
+    <footer className="site-footer border-t">
       <div className="site-container grid gap-12 py-12 md:grid-cols-12 md:py-16">
         <div className="md:col-span-5">
           <Link

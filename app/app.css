@@ -2296,66 +2296,19 @@ html[data-preloading] body {
   height: 0.8rem;
 }
 
-.cursor-root,
-.cursor-glass {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  z-index: 90;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  translate: -50% -50%;
-}
-
-.cursor-root {
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 1px solid var(--color-cobalt);
-  transition:
-    scale 160ms ease-out,
-    opacity 160ms ease-out;
-}
-
-.cursor-ring {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-}
-
-.cursor-glass {
-  width: 0.8rem;
-  height: 0.8rem;
-  border: 1px solid color-mix(in oklch, var(--color-paper) 55%, transparent);
-  background: color-mix(in oklch, var(--color-paper) 20%, transparent);
-  backdrop-filter: blur(4px) saturate(1.4);
-  transition:
-    scale 160ms ease-out,
-    opacity 160ms ease-out;
-}
-
-.cursor-root[data-ready="true"],
-.cursor-glass[data-ready="true"] {
-  opacity: 1;
-}
-
-.cursor-root[data-hovered="true"] {
-  scale: 1.55;
-}
-
-.cursor-root[data-clicked="true"] {
-  scale: 0.78;
-}
-
-.cursor-root[data-offscreen="true"],
-.cursor-glass[data-offscreen="true"] {
-  opacity: 0;
-}
-
 .site-content {
   position: relative;
   z-index: 1;
   background: var(--color-paper);
+}
+
+.site-footer {
+  --color-muted: color-mix(in oklab, var(--color-paper) 72%, var(--color-ink));
+  border-color: color-mix(in oklab, var(--color-paper) 24%, transparent);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: 0 1rem 2rem -1rem
+    color-mix(in oklab, var(--color-night) 24%, transparent);
 }
 
 .footer-reveal {
@@ -2411,13 +2364,6 @@ html[data-preloading] body {
   to {
     translate: 3% 2%;
     scale: 1.08;
-  }
-}
-
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  .cursor-root,
-  .cursor-glass {
-    display: none;
   }
 }
 

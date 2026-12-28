@@ -93,7 +93,7 @@ The email fallback renders only when `PUBLIC_CONTACT_EMAIL` is configured. Uncon
 
 ## Motion and accessibility
 
-Lenis supplies inertial wheel scrolling for fine pointers. Native touch scrolling remains unchanged. Reduced-motion users receive immediate navigation, static compositions, and no cursor-based effects.
+Lenis supplies inertial wheel scrolling for fine pointers. Native touch scrolling and the native cursor remain unchanged. Reduced-motion users receive immediate navigation and static compositions.
 
 Major sections use native CSS `view()` timelines when supported and an IntersectionObserver fallback. Hero lines and the ASCII schematic have finite entrances. Button, navigation, and form responses use transform/opacity transitions. Investigation module navigation marks the current section and completes anchor navigation with focus on the destination heading.
 
@@ -101,9 +101,7 @@ The installed animation libraries are `motion`, `lenis`, `animejs`, and `@react-
 
 ## Startup, ambient effects, and theme
 
-The anime.js preloader plays once per session and is bypassed for reduced motion. The hero fluid layer and dynamic grid use the current palette only and include a pause/resume control. The site supports system light/dark preferences and an explicit override reflected through `data-theme`, `localStorage`, and `color-scheme` metadata. A final fixed banner reveals the igniise monogram with a back-to-top action.
-
-The optional cursor is a framework-free progressive enhancement that appends translucent glass elements to the document. It is disabled for reduced motion and non-hover devices and never intercepts pointer events.
+The anime.js preloader plays once per session and is bypassed for reduced motion. The hero fluid layer and dynamic grid use the current palette only and include a pause/resume control. The site supports system light/dark preferences and an explicit override reflected through `data-theme`, `localStorage`, and `color-scheme` metadata. A final fixed banner reveals the igniise monogram with a back-to-top action. The main footer inverts the banner surface and casts a soft shadow across their shared crease. Pointer behavior uses the native cursor without decorative followers.
 
 ## Security and privacy
 
@@ -128,7 +126,7 @@ npm run build
 npm run test:e2e
 ```
 
-Browser coverage includes editorial journeys, forms, invalid links, RSS/sitemap/robots, metadata, sharing, security headers, Studio configuration, motion, reduced motion, anchor focus, and no cursor easter egg. Axe audits run on key routes, and responsive tests check 375, 768, 1024, and 1440px.
+Browser coverage includes editorial journeys, forms, invalid links, RSS/sitemap/robots, metadata, sharing, security headers, Studio configuration, motion, reduced motion, anchor focus, footer/banner contrast, and native cursor behavior. Axe audits run on every route in both themes, and responsive tests check 375, 768, 1024, and 1440px.
 
 Real provider delivery, Sanity visual editing, and analytics require live credentials for final acceptance. Dependency audit findings are tracked separately from application behavior; do not force major dependency downgrades merely to silence them.
 

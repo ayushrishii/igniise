@@ -58,8 +58,8 @@ Colors are implemented as OKLCH primitives, then semantic and component tokens. 
 - Startup uses the supplied monogram with an anime.js stroke draw, bottom-up fill, hold, and curtain lift. It runs once per session and is skipped for reduced motion.
 - The hero fluid layer uses only the cobalt/blue-soft/paper palette beneath the dynamic grid. Ambient motion has a visible pause/resume control.
 - Light and dark schemes use the same primitive roles and support system preference, an explicit override, and `color-scheme` metadata. Contrast is verified separately in both schemes.
-- The final scroll space reveals a fixed igniise banner with a back-to-top action. On smaller screens it remains in normal document flow.
-- Optional liquid cursor styling uses translucent glass rings and pointer-event isolation, never replacing keyboard focus or intercepting controls.
+- The final scroll space reveals a fixed igniise banner with a back-to-top action. The main footer uses the inverse surface color and casts a soft shadow across the shared crease. On smaller screens the banner remains in normal document flow.
+- Pointer behavior uses the native cursor without decorative followers.
 
 ## Responsive behavior
 

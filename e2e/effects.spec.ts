@@ -57,12 +57,28 @@ test("the final scroll space reveals a back-to-top igniise banner", async ({
   );
 });
 
-test("the progressive cursor activates in a real browser", async ({ page }) => {
+test("the footer and pull-up banner use inverted surfaces in both themes", async ({
+  page,
+}) => {
   await page.goto("/");
-  await page.waitForLoadState("networkidle");
-  await page.mouse.move(500, 300);
-  await expect(page.locator(".cursor-root")).toHaveAttribute(
-    "data-ready",
-    "true",
-  );
+  const surfaces = async () =>
+    page.evaluate(() => ({
+      footer: getComputedStyle(document.querySelector("footer")!)
+        .backgroundColor,
+      reveal: getComputedStyle(document.querySelector(".footer-reveal")!)
+        .backgroundColor,
+    }));
+
+  const light = await surfaces();
+  expect(light.footer).not.toBe(light.reveal);
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  const dark = await surfaces();
+  expect(dark.footer).not.toBe(dark.reveal);
+});
+
+test("the footer casts a soft shadow onto the pull-up banner", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("footer")).not.toHaveCSS("box-shadow", "none");
 });
