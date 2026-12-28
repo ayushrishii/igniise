@@ -53,6 +53,14 @@ Colors are implemented as OKLCH primitives, then semantic and component tokens. 
 - No autoplaying carousel or persistent decorative motion. Reduced-motion users receive static compositions and non-spatial color transitions.
 - Focus outlines remain unclipped and visible. Menus use native light dismiss/Escape behavior.
 
+## Startup, ambient effects, and theme
+
+- Startup uses the supplied monogram with an anime.js stroke draw, bottom-up fill, hold, and curtain lift. It runs once per session and is skipped for reduced motion.
+- The hero fluid layer uses only the cobalt/blue-soft/paper palette beneath the dynamic grid. Ambient motion has a visible pause/resume control.
+- Light and dark schemes use the same primitive roles and support system preference, an explicit override, and `color-scheme` metadata. Contrast is verified separately in both schemes.
+- The final scroll space reveals a fixed igniise banner with a back-to-top action. On smaller screens it remains in normal document flow.
+- Optional liquid cursor styling uses translucent glass rings and pointer-event isolation, never replacing keyboard focus or intercepting controls.
+
 ## Responsive behavior
 
 - 375px: single column, full-width split actions, compact popover navigation, 48px minimum form/action targets, no horizontal page scroll.

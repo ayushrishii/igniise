@@ -2,6 +2,7 @@ import { ArrowDownRight, ArrowRight, FileDown } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
 import { ResearchSchematic } from "../components/research-schematic";
 import { Reveal } from "~/components/reveal";
+import { HeroGradient } from "~/components/hero-gradient";
 import { DownloadLink } from "~/components/download-link";
 import { getPreviewState } from "~/sanity/session.server";
 import {
@@ -47,6 +48,7 @@ export default function Home() {
   return (
     <main id="main-content">
       <section className="hero-grid grid-lines">
+        <HeroGradient />
         <div className="hero-copy">
           <p className="eyebrow">An open investment office · Alberta, Canada</p>
           <h1>

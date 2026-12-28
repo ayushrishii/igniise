@@ -15,6 +15,9 @@ import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
 import { PlausibleAnalytics } from "./components/analytics";
 import { MotionProvider } from "./components/motion-provider";
+import { Preloader } from "./components/preloader";
+import { FooterReveal } from "./components/footer-reveal";
+import { themeInitScript } from "~/lib/theme";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -39,10 +42,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Meta />
         <Links />
       </head>
       <body>
+        <Preloader />
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -57,11 +63,15 @@ export default function App() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <SiteHeader />
-      <MotionProvider>
-        <Outlet />
-      </MotionProvider>
-      <SiteFooter />
+      <div className="site-content">
+        <SiteHeader />
+        <MotionProvider>
+          <Outlet />
+        </MotionProvider>
+        <SiteFooter />
+      </div>
+      <FooterReveal />
+      <div className="footer-reveal-spacer" aria-hidden="true" />
       <PlausibleAnalytics />
     </div>
   );

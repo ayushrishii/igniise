@@ -50,7 +50,9 @@ test("a reader can copy an article link without a social tracking SDK", async ({
   await page.goto("/research/the-mandate");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Copy article link" }).click();
-  await expect(page.getByRole("status")).toContainText(/Copied|Copy failed/);
+  await expect(page.locator(".share-feedback")).toContainText(
+    /Copied|Copy failed/,
+  );
   await expect(
     page.getByRole("link", { name: "Share on LinkedIn" }),
   ).toHaveAttribute("href", /linkedin\.com\/sharing\/share-offsite/);

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link, NavLink } from "react-router";
 import { BrandMark } from "./brand-mark";
+import { ThemeToggle } from "./theme-toggle";
 
 const navigation = [
   { label: "Research", to: "/research" },
@@ -67,6 +68,7 @@ export function SiteHeader() {
           <BrandMark className="size-8" />
           <span>igniise.</span>
         </Link>
+        <ThemeToggle />
         <nav className="site-nav" aria-label="Primary">
           <button
             className="menu-button"

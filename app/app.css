@@ -7,6 +7,9 @@
   --color-ink-soft: oklch(0.27 0.014 265);
   --color-cobalt: oklch(0.48 0.25 268);
   --color-cobalt-dark: oklch(0.4 0.22 268);
+  --color-on-accent: oklch(0.975 0.004 95);
+  --color-night: oklch(0.18 0.012 265);
+  --color-on-night: oklch(0.975 0.004 95);
   --color-blue-soft: oklch(0.82 0.09 268);
   --color-muted: oklch(0.43 0.015 265);
   --color-line: oklch(0.83 0.009 265);
@@ -19,7 +22,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -68,7 +71,7 @@ button {
 
 ::selection {
   background: var(--color-cobalt);
-  color: var(--color-paper);
+  color: var(--color-on-accent);
 }
 
 :focus-visible {
@@ -456,8 +459,8 @@ button {
 }
 
 .active-investigation {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-night);
+  color: var(--color-on-night);
   padding-block: 4rem;
 }
 
@@ -552,7 +555,7 @@ button {
 }
 
 .text-link-light {
-  color: var(--color-paper);
+  color: var(--color-on-accent);
 }
 
 .section-space {
@@ -662,7 +665,7 @@ button {
 
 .editorial-panel-blue {
   background: var(--color-cobalt);
-  color: var(--color-paper);
+  color: var(--color-on-accent);
 }
 
 .participation-callout {
@@ -841,8 +844,8 @@ button {
 }
 
 .page-header-dark {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-night);
+  color: var(--color-on-night);
 }
 
 .editorial-index {
@@ -952,7 +955,7 @@ a.editorial-index-row:hover {
 .preview-note {
   margin-inline-start: 0.5rem;
   background: var(--color-cobalt);
-  color: var(--color-paper);
+  color: var(--color-on-accent);
 }
 
 .article-layout {
@@ -1060,13 +1063,13 @@ a.editorial-index-row:hover {
 
 .countercase {
   margin-top: 4rem;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-night);
+  color: var(--color-on-night);
   padding: 2rem;
 }
 
 .countercase h2 {
-  color: var(--color-paper);
+  color: var(--color-on-night);
 }
 
 .countercase p:last-child {
@@ -1127,12 +1130,12 @@ a.editorial-index-row:hover {
 }
 
 .investigation-card .text-link {
-  color: var(--color-paper);
+  color: var(--color-on-accent);
 }
 
 .investigation-hero {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-night);
+  color: var(--color-on-night);
   padding-block: 4rem;
 }
 
@@ -1219,8 +1222,8 @@ a.editorial-index-row:hover {
 }
 
 .investigation-module-dark {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-night);
+  color: var(--color-on-night);
 }
 
 .module-heading {
@@ -2152,4 +2155,293 @@ html.lenis-enabled {
   .split-action::before {
     display: none;
   }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(0.18 0.012 265);
+  --color-paper-deep: oklch(0.23 0.014 265);
+  --color-ink: oklch(0.965 0.005 95);
+  --color-ink-soft: oklch(0.87 0.008 95);
+  --color-cobalt-dark: var(--color-blue-soft);
+  --color-muted: oklch(0.7 0.014 265);
+  --color-line: oklch(0.32 0.018 265);
+  --color-line-strong: oklch(0.5 0.02 265);
+  --color-success: oklch(0.72 0.15 153);
+  --color-warning: oklch(0.76 0.15 75);
+  --color-error: oklch(0.72 0.18 27);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: 0.5rem;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  transition:
+    background-color 180ms ease-out,
+    color 180ms ease-out;
+}
+
+.theme-toggle:hover {
+  background: var(--color-cobalt);
+  color: var(--color-paper);
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.preloader-logo {
+  width: min(62vw, 20rem);
+  height: auto;
+}
+
+html[data-preloading] body {
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: relative;
+}
+
+.hero-copy,
+.research-schematic {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fluid-layer {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(
+      ellipse 52% 58% at 74% 42%,
+      var(--color-cobalt) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 44% 52% at 46% 70%,
+      var(--color-blue-soft) 0%,
+      transparent 72%
+    );
+  filter: blur(54px) saturate(1.25);
+  opacity: 0.45;
+  animation: fluid-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.enhanced-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--color-cobalt) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-cobalt) 1px, transparent 1px);
+  background-size: 5rem 5rem;
+  opacity: 0.16;
+  mask-image: radial-gradient(circle 0px at -200% -200%, black, transparent);
+}
+
+.hero-gradient[data-paused="true"] .fluid-layer {
+  animation-play-state: paused;
+}
+
+.ambient-toggle {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-line-strong);
+  background: color-mix(in oklch, var(--color-paper) 85%, transparent);
+  color: var(--color-ink);
+  padding: 0.5rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  pointer-events: auto;
+  backdrop-filter: blur(12px);
+}
+
+.ambient-toggle svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.cursor-root,
+.cursor-glass {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 90;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% -50%;
+}
+
+.cursor-root {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--color-cobalt);
+  transition:
+    scale 160ms ease-out,
+    opacity 160ms ease-out;
+}
+
+.cursor-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.cursor-glass {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid color-mix(in oklch, var(--color-paper) 55%, transparent);
+  background: color-mix(in oklch, var(--color-paper) 20%, transparent);
+  backdrop-filter: blur(4px) saturate(1.4);
+  transition:
+    scale 160ms ease-out,
+    opacity 160ms ease-out;
+}
+
+.cursor-root[data-ready="true"],
+.cursor-glass[data-ready="true"] {
+  opacity: 1;
+}
+
+.cursor-root[data-hovered="true"] {
+  scale: 1.55;
+}
+
+.cursor-root[data-clicked="true"] {
+  scale: 0.78;
+}
+
+.cursor-root[data-offscreen="true"],
+.cursor-glass[data-offscreen="true"] {
+  opacity: 0;
+}
+
+.site-content {
+  position: relative;
+  z-index: 1;
+  background: var(--color-paper);
+}
+
+.footer-reveal {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 18.75rem;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.footer-reveal-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 4rem;
+}
+
+.footer-reveal-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(5rem, 9vw, 9rem);
+  aspect-ratio: 1.45;
+  background: var(--color-cobalt);
+  padding: 0.4rem;
+}
+
+.footer-reveal-mark img {
+  width: 100%;
+}
+
+.footer-reveal-word {
+  font-size: clamp(5rem, 13vw, 12rem);
+  font-weight: 450;
+  letter-spacing: -0.075em;
+  line-height: 0.85;
+}
+
+.footer-reveal-spacer {
+  display: none;
+}
+
+@keyframes fluid-drift {
+  from {
+    translate: -3% -2%;
+    scale: 1;
+  }
+  to {
+    translate: 3% 2%;
+    scale: 1.08;
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cursor-root,
+  .cursor-glass {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .footer-reveal {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+  }
+
+  .footer-reveal-spacer {
+    display: block;
+    height: 18.75rem;
+  }
+}
+
+.editorial-panel-blue,
+.split-action-primary,
+.menu-button,
+.form-submit,
+.investigation-card,
+.module-nav a[aria-current="location"],
+.theme-toggle:hover,
+.split-action:hover,
+.split-action:focus-visible {
+  color: var(--color-on-accent);
 }

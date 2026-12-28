@@ -99,6 +99,12 @@ Major sections use native CSS `view()` timelines when supported and an Intersect
 
 The installed animation libraries are `motion`, `lenis`, `animejs`, and `@react-spring/web`. Use them only when a new interaction calls for their model; do not introduce another motion system for an existing pattern.
 
+## Startup, ambient effects, and theme
+
+The anime.js preloader plays once per session and is bypassed for reduced motion. The hero fluid layer and dynamic grid use the current palette only and include a pause/resume control. The site supports system light/dark preferences and an explicit override reflected through `data-theme`, `localStorage`, and `color-scheme` metadata. A final fixed banner reveals the igniise monogram with a back-to-top action.
+
+The optional cursor is a framework-free progressive enhancement that appends translucent glass elements to the document. It is disabled for reduced motion and non-hover devices and never intercepts pointer events.
+
 ## Security and privacy
 
 - Same-origin POST mutations and safe redirect validation.
