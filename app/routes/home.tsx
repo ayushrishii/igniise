@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowRight, FileDown } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
-import { ResearchSchematic } from "../components/research-schematic";
+import logoRaw from "../../assets/brand/logo-icon.svg?raw";
+import { LogoOrbHero } from "~/components/logo-orb-hero";
 import { Reveal } from "~/components/reveal";
 import { HeroGradient } from "~/components/hero-gradient";
 import { DownloadLink } from "~/components/download-link";
@@ -84,7 +85,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <ResearchSchematic />
+        <LogoOrbHero logoSvgRaw={logoRaw} />
       </section>
 
       <section className="active-investigation" aria-labelledby="active-title">
