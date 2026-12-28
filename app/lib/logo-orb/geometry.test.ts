@@ -66,6 +66,8 @@ describe("logo orb geometry", () => {
     expect(projected).toHaveLength(6);
     expect(projected[0]).toBeCloseTo(-0.85);
     expect(projected[3]).toBeCloseTo(0.85);
+    expect(projected[1]).toBeLessThan(0);
+    expect(projected[4]).toBeGreaterThan(0);
     expect(projected[2]).toBeGreaterThan(0);
     expect(projected[5]).toBeGreaterThan(0);
   });

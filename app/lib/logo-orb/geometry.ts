@@ -104,7 +104,7 @@ export function projectLogoPoints(
   for (let i = 0; i < samples.length; i += 1) {
     const sample = samples[i]!;
     const x = ((sample.x + 0.5 - centerX) / normalizer) * 1.7 * logoScale;
-    const y = -((sample.y + 0.5 - centerY) / normalizer) * 1.7 * logoScale;
+    const y = ((sample.y + 0.5 - centerY) / normalizer) * 1.7 * logoScale;
     const zJitter = 1 + (hash(i * 5 + 4) * 0.44 - 0.22);
     const z = Math.sqrt(Math.max(0, 0.92 - x * x - y * y)) * zJitter;
     positions[i * 3] = x;
