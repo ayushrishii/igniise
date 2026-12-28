@@ -76,7 +76,7 @@ export interface OrbRenderState {
   pointer: Vec3;
   enter: Vec2;
   impacts: readonly OrbImpact[];
-  bursts: readonly OrbBurst[];
+  bursts: OrbBurst[];
   pulse: number;
   debris: boolean;
 }

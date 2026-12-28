@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createOrbGeometry } from "~/lib/logo-orb/geometry";
+import {
+  createOrbController,
+  type OrbController,
+} from "~/lib/logo-orb/physics";
 import { createOrbRenderer, type OrbRenderer } from "~/lib/logo-orb/renderer";
 import type { LogoColorSource, OrbTone } from "~/lib/logo-orb/types";
 
@@ -22,13 +26,18 @@ export function LogoOrbHero({
 }: LogoOrbHeroProps) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const controllerRef = useRef<OrbController | null>(null);
   const [fallback, setFallback] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let active = true;
     let renderer: OrbRenderer | null = null;
+    let controller: OrbController | null = null;
     let observer: ResizeObserver | undefined;
+    const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+    const onMotionPreferenceChange = () =>
+      controller?.setReducedMotion(motionPreference.matches);
     setFallback(false);
     setReady(false);
 
@@ -47,26 +56,15 @@ export function LogoOrbHero({
           setFallback(true);
           return;
         }
-        const render = () => {
-          if (!renderer || !root.current) return;
-          const bounds = root.current.getBoundingClientRect();
-          renderer.resize(bounds.width, bounds.height, window.devicePixelRatio || 1);
-          renderer.render({
-            time: 0,
-            size: [bounds.width, bounds.height],
-            center: [0.53, 0.47],
-            rotation: [0, 0.12],
-            pointer: [0, 0, 0],
-            enter: [1, 1],
-            impacts: [],
-            bursts: [],
-            pulse: 0,
-            debris: false,
-          });
-        };
-        render();
-        observer = new ResizeObserver(render);
+        controller = createOrbController(element, renderer, {
+          paused,
+          reducedMotion: motionPreference.matches,
+        });
+        controllerRef.current = controller;
+        controller.start();
+        observer = new ResizeObserver(() => controller?.resize());
         observer.observe(root.current);
+        motionPreference.addEventListener("change", onMotionPreferenceChange);
         setReady(true);
       } catch {
         if (active) setFallback(true);
@@ -77,9 +75,16 @@ export function LogoOrbHero({
     return () => {
       active = false;
       observer?.disconnect();
+      motionPreference.removeEventListener("change", onMotionPreferenceChange);
+      controller?.dispose();
+      controllerRef.current = null;
       renderer?.dispose();
     };
   }, [logoAspectFix, logoColorSource, logoScale, logoSvgRaw, tone]);
+
+  useEffect(() => {
+    controllerRef.current?.setPaused(paused);
+  }, [paused]);
 
   return (
     <div
@@ -99,7 +104,8 @@ export function LogoOrbHero({
           ref={canvas}
           className="logo-orb-canvas"
           role="img"
-          aria-label="Interactive igniise monogram particle orb"
+          tabIndex={0}
+          aria-label="Interactive igniise monogram particle orb. Drag to rotate, click for a ripple, or use arrow keys and Space."
         />
       )}
     </div>
