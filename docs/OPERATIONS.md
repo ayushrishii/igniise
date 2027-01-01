@@ -50,6 +50,8 @@ npm start
 
 Use a random `TOKEN_SECRET` of at least 32 characters. Never commit `.env` or paste tokens into documentation, issues, or chat. Run `npm run db:migrate` after configuring each deployed Postgres database. Local development and Playwright use embedded PGlite when no hosted database is configured; production requires `DATABASE_URL`.
 
+Vercel's native Sanity integration is supported directly. Project and dataset settings accept the `SANITY_API_*`, `SANITY_STUDIO_*`, and `NEXT_PUBLIC_SANITY_*` aliases; `SANITY_API_READ_TOKEN` supplies preview reads and `SANITY_API_WRITE_TOKEN` supplies draft seeding. Explicit application variables take precedence. Keep Preview and Production on separate Neon resources and scope each environment's origin and secrets independently.
+
 ## Editorial workflow
 
 1. Configure Sanity and open `/studio`.

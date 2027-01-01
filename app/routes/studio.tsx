@@ -1,12 +1,11 @@
 import { useEffect, useState, type ComponentType } from "react";
 import type { Config } from "sanity";
 import { useLoaderData } from "react-router";
+import { contentStoreFromEnvironment } from "~/sanity/config";
 
 export function loader() {
   return {
-    configured: Boolean(
-      process.env.SANITY_PROJECT_ID && process.env.SANITY_DATASET,
-    ),
+    configured: contentStoreFromEnvironment(process.env) === "sanity",
   };
 }
 
