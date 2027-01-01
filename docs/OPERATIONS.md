@@ -89,7 +89,7 @@ Resend uses Global Contacts + Topics, not deprecated Audiences.
 
 Readers can challenge an assumption, add a missing variable, compare notes, discuss the work, request a correction, or contact about privacy.
 
-Submissions use native constraints plus server-side Zod validation, same-origin checks, honeypot and timing checks, rate limits, bounded fields, and idempotency keys. Email markup escapes user content. Audit records contain only submission ID, category, context, delivery ID, and timestamp—not email addresses or message bodies.
+Submissions use native constraints plus server-side Zod validation, same-origin checks, honeypot and timing checks, rate limits, bounded fields, and idempotency keys. Fixed-window counters use a single atomic Postgres upsert compatible with Neon HTTP and PGlite. Email markup escapes user content. Audit records contain only submission ID, category, context, delivery ID, and timestamp—not email addresses or message bodies.
 
 The email fallback renders only when `PUBLIC_CONTACT_EMAIL` is configured. Unconfigured providers produce observable error states rather than simulated success.
 
