@@ -18,6 +18,10 @@ export function socialMeta({
   image?: string;
 }) {
   const url = canonicalUrl(path, origin);
+  const socialImage = canonicalUrl(
+    image || "/assets/brand/og-image.png",
+    origin,
+  );
   return [
     {
       property: "og:type",
@@ -33,10 +37,10 @@ export function socialMeta({
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    ...(image
+    ...(socialImage
       ? [
-          { property: "og:image", content: image },
-          { name: "twitter:image", content: image },
+          { property: "og:image", content: socialImage },
+          { name: "twitter:image", content: socialImage },
         ]
       : []),
     { tagName: "link", rel: "canonical", href: url },

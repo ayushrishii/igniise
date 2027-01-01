@@ -17,7 +17,6 @@ import { PlausibleAnalytics } from "./components/analytics";
 import { MotionProvider } from "./components/motion-provider";
 import { Preloader } from "./components/preloader";
 import { FooterReveal } from "./components/footer-reveal";
-import { themeInitScript } from "~/lib/theme";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -43,7 +42,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script src="/theme-init.js" />
         <Meta />
         <Links />
       </head>

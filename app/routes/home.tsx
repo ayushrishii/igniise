@@ -6,6 +6,7 @@ import { LogoOrbHero } from "~/components/logo-orb-hero";
 import { Reveal } from "~/components/reveal";
 import { HeroGradient } from "~/components/hero-gradient";
 import { DownloadLink } from "~/components/download-link";
+import { socialMeta } from "~/lib/seo";
 import { getPreviewState } from "~/sanity/session.server";
 import {
   fetchArticles,
@@ -22,6 +23,13 @@ export function meta() {
       content:
         "An open investment office making private-capital research, evolving assumptions, and investment judgment inspectable.",
     },
+    ...socialMeta({
+      title: "igniise — private capital, physical economy, ownership",
+      description:
+        "An open investment office making private-capital research, evolving assumptions, and investment judgment inspectable.",
+      path: "/",
+      origin: process.env.APP_ORIGIN || "http://localhost:5050",
+    }),
   ];
 }
 
