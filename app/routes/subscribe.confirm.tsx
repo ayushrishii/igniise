@@ -57,7 +57,7 @@ export async function action({ request }: Route.ActionArgs) {
   try {
     const result = await confirmSubscription(
       token,
-      getSubscriptionDependencies(),
+      await getSubscriptionDependencies(),
     );
     return data({
       status: "confirmed" as const,

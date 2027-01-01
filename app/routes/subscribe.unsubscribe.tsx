@@ -44,7 +44,7 @@ export async function action({ request }: Route.ActionArgs) {
       { status: 503 },
     );
   try {
-    await unsubscribeSubscription(token, getSubscriptionDependencies());
+    await unsubscribeSubscription(token, await getSubscriptionDependencies());
     return data({ status: "unsubscribed" as const });
   } catch (error) {
     const message =

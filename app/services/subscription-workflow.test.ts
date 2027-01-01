@@ -1,19 +1,23 @@
-import Database from "better-sqlite3";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  closeTestWorkflowStores,
+  createTestWorkflowStore,
+} from "~/test/workflow-store";
 import {
   confirmSubscription,
   requestSubscription,
   type SubscriptionGateway,
 } from "./subscription-workflow";
-import { createWorkflowStore } from "./workflow-store";
 import { createWorkflowToken } from "./workflow-tokens.server";
 import {
   unsubscribeSubscription,
   updateSubscriptionPreferences,
 } from "./subscription-workflow";
 
-function setup() {
-  const store = createWorkflowStore(new Database(":memory:"));
+afterEach(closeTestWorkflowStores);
+
+async function setup() {
+  const store = await createTestWorkflowStore();
   const gateway: SubscriptionGateway = {
     upsert: vi.fn().mockResolvedValue({ id: "contact-1" }),
     updateTopics: vi.fn().mockResolvedValue({ id: "contact-1" }),
@@ -32,7 +36,7 @@ function setup() {
 
 describe("subscription workflow", () => {
   it("sends confirmation without creating a contact before consent is confirmed", async () => {
-    const dependencies = setup();
+    const dependencies = await setup();
     const result = await requestSubscription(
       { email: "reader@example.com", preference: "everything" },
       dependencies,
@@ -46,7 +50,7 @@ describe("subscription workflow", () => {
   });
 
   it("confirms both topics and prevents replay", async () => {
-    const dependencies = setup();
+    const dependencies = await setup();
     const pending = await requestSubscription(
       { email: "reader@example.com", preference: "everything" },
       dependencies,
@@ -67,8 +71,8 @@ describe("subscription workflow", () => {
   });
 
   it("updates selected topics once and prevents preference-token replay", async () => {
-    const dependencies = setup();
-    const token = createWorkflowToken(dependencies.store, {
+    const dependencies = await setup();
+    const token = await createWorkflowToken(dependencies.store, {
       purpose: "preferences",
       email: "reader@example.com",
       payload: {},
@@ -86,8 +90,8 @@ describe("subscription workflow", () => {
   });
 
   it("globally unsubscribes a contact once", async () => {
-    const dependencies = setup();
-    const token = createWorkflowToken(dependencies.store, {
+    const dependencies = await setup();
+    const token = await createWorkflowToken(dependencies.store, {
       purpose: "unsubscribe",
       email: "reader@example.com",
       payload: {},

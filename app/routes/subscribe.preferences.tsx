@@ -42,10 +42,12 @@ export async function loader({ request }: Route.LoaderArgs) {
       activeTopics: [] as TopicSlug[],
     };
   const secret = process.env.TOKEN_SECRET!;
-  const store = getWorkflowStore();
-  const record = readWorkflowToken(store, token, "preferences", secret);
+  const store = await getWorkflowStore();
+  const record = await readWorkflowToken(store, token, "preferences", secret);
   const activeTopics = record
-    ? await getSubscriptionDependencies().gateway.listTopics(record.email)
+    ? await (
+        await getSubscriptionDependencies()
+      ).gateway.listTopics(record.email)
     : [];
   return {
     valid: Boolean(record),
@@ -53,7 +55,7 @@ export async function loader({ request }: Route.LoaderArgs) {
     configured: true,
     email: record?.email || "",
     unsubscribeToken: record
-      ? createWorkflowToken(store, {
+      ? await createWorkflowToken(store, {
           purpose: "unsubscribe",
           email: record.email,
           payload: {},
@@ -99,7 +101,7 @@ export async function action({ request }: Route.ActionArgs) {
     const result = await updateSubscriptionPreferences(
       token,
       topics,
-      getSubscriptionDependencies(),
+      await getSubscriptionDependencies(),
     );
     return data({
       status: "updated" as const,

@@ -8,7 +8,7 @@ The application uses React Router 8 framework mode with server-side rendering, R
 
 - **Sanity:** editorial documents, relationships, assets, drafts, and Presentation previews.
 - **Resend:** global contacts, editorial Topics, confirmation/welcome messages, and participation delivery.
-- **SQLite + Drizzle:** single-use workflow tokens, fixed-window rate limits, and metadata-only participation audit records.
+- **Postgres + Drizzle:** single-use workflow tokens, fixed-window rate limits, and metadata-only participation audit records, using Neon HTTP in deployed environments and PGlite for local tests.
 - **Plausible:** optional aggregate page analytics and named conversion events.
 - **Local editorial data:** clearly labelled handover working copy used when Sanity is not configured.
 
@@ -40,7 +40,7 @@ npm start
 
 | Variable group | Required values                                                                                             |
 | -------------- | ----------------------------------------------------------------------------------------------------------- |
-| Application    | `APP_ORIGIN`, `DATABASE_PATH`, `TOKEN_SECRET`                                                               |
+| Application    | `APP_ORIGIN`, `DATABASE_URL`, `TOKEN_SECRET`                                                                |
 | Sanity         | `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SANITY_API_VERSION`, `SANITY_VIEWER_TOKEN`, `SANITY_PREVIEW_SECRET` |
 | Draft seed     | `SANITY_EDITOR_TOKEN`                                                                                       |
 | Email          | `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RESEND_RESEARCH_TOPIC_ID`, `RESEND_SOVEREIGN_TOPIC_ID`              |
@@ -48,7 +48,7 @@ npm start
 | Analytics      | `PUBLIC_PLAUSIBLE_DOMAIN`, `PUBLIC_PLAUSIBLE_SRC`                                                           |
 | Public profile | `PUBLIC_LINKEDIN_URL`                                                                                       |
 
-Use a random `TOKEN_SECRET` of at least 32 characters. Never commit `.env` or paste tokens into documentation, issues, or chat.
+Use a random `TOKEN_SECRET` of at least 32 characters. Never commit `.env` or paste tokens into documentation, issues, or chat. Run `npm run db:migrate` after configuring each deployed Postgres database. Local development and Playwright use embedded PGlite when no hosted database is configured; production requires `DATABASE_URL`.
 
 ## Editorial workflow
 

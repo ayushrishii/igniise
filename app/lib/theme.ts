@@ -48,5 +48,3 @@ export function toggleTheme(current: Theme) {
       ?.setAttribute("content", "light dark");
   }
 }
-
-export const themeInitScript = `(()=>{try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t}}catch{}})()`;
