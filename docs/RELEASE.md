@@ -35,17 +35,16 @@ The Preview deployment passed these real provider checks using Resend's delivery
 - Participation email delivered with HTML input escaped.
 - Participation audit contained category, context, delivery ID, and timestamp metadata.
 
-The handover seed completed with 6 articles and 1 investigation as drafts. Publishing has not been performed.
+The handover seed completed with 6 articles and 1 investigation as drafts. Viewer-token read-back verified all 13 seed documents and confirmed that none are published. `research@igniise.com` is configured as the Production participation recipient and the public contact address in both environments; Preview participation delivery remains on the test address.
 
 ## Remaining launch checks
 
-1. Verify draft read-back with the Sanity viewer token and complete Studio draft/preview/revision review.
-2. Replace the Preview-only participation test recipient with the approved Production recipient and configure the public contact email.
-3. Configure and verify Plausible if launch analytics are enabled.
-4. Approve final public copy, sources, disclosures, downloadable files, and launch essays.
-5. Publish approved Sanity content and verify the complete public site on the candidate.
-6. Merge the reviewed release PR, deploy Production, rerun provider smoke tests, and verify the final domain.
-7. Tag `v1.0.0` and publish the GitHub release after Production acceptance.
+1. Complete Studio draft/preview/revision review and send one real-inbox participation check after Production deployment.
+2. Configure and verify Plausible if launch analytics are enabled.
+3. Approve final public copy, sources, disclosures, downloadable files, and launch essays.
+4. Publish approved Sanity content and verify the complete public site on the candidate.
+5. Merge the reviewed release PR, deploy Production, rerun provider smoke tests, and verify the final domain.
+6. Tag `v1.0.0` and publish the GitHub release after Production acceptance.
 
 ## Dependency audit disposition
 
