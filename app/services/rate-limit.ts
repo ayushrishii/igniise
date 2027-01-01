@@ -1,5 +1,5 @@
-import { eq } from "drizzle-orm";
-import { rateLimits, type WorkflowDatabase } from "./workflow-store";
+import { sql } from "drizzle-orm";
+import type { WorkflowDatabase } from "./workflow-store";
 
 export async function checkRateLimit(
   store: WorkflowDatabase,
@@ -8,29 +8,23 @@ export async function checkRateLimit(
   windowMs: number,
   now = Date.now(),
 ) {
-  return store.transaction(async (transaction) => {
-    const rows = await transaction
-      .select()
-      .from(rateLimits)
-      .where(eq(rateLimits.key, key))
-      .limit(1)
-      .for("update");
-    const current = rows[0];
-    if (!current || now - current.windowStartedAt >= windowMs) {
-      await transaction
-        .insert(rateLimits)
-        .values({ key, windowStartedAt: now, count: 1 })
-        .onConflictDoUpdate({
-          target: rateLimits.key,
-          set: { windowStartedAt: now, count: 1 },
-        });
-      return true;
-    }
-    if (current.count >= limit) return false;
-    await transaction
-      .update(rateLimits)
-      .set({ count: current.count + 1 })
-      .where(eq(rateLimits.key, key));
-    return true;
-  });
+  const result = (await store.execute(sql`
+    INSERT INTO rate_limits (key, window_started_at, count)
+    VALUES (${key}, ${now}, 1)
+    ON CONFLICT (key) DO UPDATE SET
+      window_started_at = CASE
+        WHEN ${now} - rate_limits.window_started_at >= ${windowMs}
+          THEN ${now}
+        ELSE rate_limits.window_started_at
+      END,
+      count = CASE
+        WHEN ${now} - rate_limits.window_started_at >= ${windowMs}
+          THEN 1
+        WHEN rate_limits.count <= ${limit}
+          THEN rate_limits.count + 1
+        ELSE rate_limits.count
+      END
+    RETURNING (count <= ${limit}) AS allowed
+  `)) as { rows: Array<{ allowed: boolean }> };
+  return result.rows[0]?.allowed === true;
 }
