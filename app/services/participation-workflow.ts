@@ -37,15 +37,12 @@ export async function submitParticipation(
     html: `<!doctype html><html lang="en"><body style="font-family:Arial,sans-serif;line-height:1.6"><h1>${categoryLabels[input.category]}</h1><p><strong>From:</strong> ${safe.name} (${safe.email})</p><p><strong>Context:</strong> ${safe.context || "General"}</p><hr><p>${safe.message.replace(/\n/g, "<br>")}</p></body></html>`,
     idempotencyKey: `participation-${dependencies.id}`,
   });
-  dependencies.store
-    .insert(submissionAudit)
-    .values({
-      id: dependencies.id,
-      category: input.category,
-      context: input.context,
-      deliveryId: delivery.id,
-      createdAt: Date.now(),
-    })
-    .run();
+  await dependencies.store.insert(submissionAudit).values({
+    id: dependencies.id,
+    category: input.category,
+    context: input.context,
+    deliveryId: delivery.id,
+    createdAt: Date.now(),
+  });
   return { deliveryId: delivery.id };
 }

@@ -5,16 +5,14 @@ import {
   type WorkflowDatabase,
 } from "./workflow-store";
 
-export function cleanupWorkflowStore(
+export async function cleanupWorkflowStore(
   store: WorkflowDatabase,
   now = Date.now(),
 ) {
-  store
+  await store
     .delete(workflowTokens)
-    .where(lt(workflowTokens.expiresAt, now - 30 * 24 * 60 * 60 * 1000))
-    .run();
-  store
+    .where(lt(workflowTokens.expiresAt, now - 30 * 24 * 60 * 60 * 1000));
+  await store
     .delete(rateLimits)
-    .where(lt(rateLimits.windowStartedAt, now - 24 * 60 * 60 * 1000))
-    .run();
+    .where(lt(rateLimits.windowStartedAt, now - 24 * 60 * 60 * 1000));
 }

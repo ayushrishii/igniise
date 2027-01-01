@@ -1,8 +1,11 @@
-import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
-import Database from "better-sqlite3";
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
 import { Resend } from "resend";
-import { createWorkflowStore, type WorkflowDatabase } from "./workflow-store";
+import {
+  createWorkflowStore,
+  workflowSchema,
+  type WorkflowDatabase,
+} from "./workflow-store";
 import { cleanupWorkflowStore } from "./workflow-maintenance";
 import type {
   SubscriptionGateway,
@@ -11,15 +14,36 @@ import type {
   EmailMessage,
 } from "./subscription-workflow";
 
-let store: WorkflowDatabase | undefined;
+let storePromise: Promise<WorkflowDatabase> | undefined;
+
+async function initializeWorkflowStore() {
+  const embedded =
+    process.env.WORKFLOW_STORE === "pglite" ||
+    (!process.env.DATABASE_URL && process.env.NODE_ENV !== "production");
+  if (embedded) {
+    const [{ PGlite }, { drizzle: createDrizzle }] = await Promise.all([
+      import("@electric-sql/pglite"),
+      import("drizzle-orm/pglite"),
+    ]);
+    const store = await createWorkflowStore(
+      createDrizzle(new PGlite(), { schema: workflowSchema }),
+    );
+    await cleanupWorkflowStore(store);
+    return store;
+  }
+  if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL is not configured.");
+  }
+  const store = await createWorkflowStore(
+    drizzle(neon(process.env.DATABASE_URL), { schema: workflowSchema }),
+  );
+  await cleanupWorkflowStore(store);
+  return store;
+}
 
 export function getWorkflowStore() {
-  if (store) return store;
-  const path = process.env.DATABASE_PATH || "./data/igniise.sqlite";
-  mkdirSync(dirname(path), { recursive: true });
-  store = createWorkflowStore(new Database(path));
-  cleanupWorkflowStore(store);
-  return store;
+  storePromise ??= initializeWorkflowStore();
+  return storePromise;
 }
 
 export function isResendConfigured() {
@@ -148,11 +172,11 @@ function getGateway(): SubscriptionGateway {
   };
 }
 
-export function getSubscriptionDependencies(): WorkflowDependencies {
+export async function getSubscriptionDependencies(): Promise<WorkflowDependencies> {
   if (!isResendConfigured())
     throw new Error("Email subscriptions are not configured.");
   return {
-    store: getWorkflowStore(),
+    store: await getWorkflowStore(),
     gateway: getGateway(),
     send: sendEmail,
     origin: process.env.APP_ORIGIN || "http://localhost:5050",
@@ -168,7 +192,7 @@ export function isParticipationConfigured() {
   );
 }
 
-export function getParticipationDependencies() {
+export async function getParticipationDependencies() {
   const recipient = process.env.PARTICIPATION_RECIPIENT_EMAIL;
   if (
     !process.env.RESEND_API_KEY ||
@@ -177,5 +201,5 @@ export function getParticipationDependencies() {
   ) {
     throw new Error("Participation delivery is not configured.");
   }
-  return { store: getWorkflowStore(), send: sendEmail, recipient };
+  return { store: await getWorkflowStore(), send: sendEmail, recipient };
 }

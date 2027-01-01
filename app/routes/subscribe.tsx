@@ -54,12 +54,12 @@ export async function action({ request }: Route.ActionArgs) {
     );
   }
   if (
-    !checkRateLimit(
-      getWorkflowStore(),
+    !(await checkRateLimit(
+      await getWorkflowStore(),
       `subscribe:${request.headers.get("x-forwarded-for") || "local"}`,
       5,
       60 * 60 * 1000,
-    )
+    ))
   ) {
     return data(
       { message: "Too many requests. Please try again later." },
@@ -84,7 +84,7 @@ export async function action({ request }: Route.ActionArgs) {
     );
   }
   try {
-    await requestSubscription(parsed.data, getSubscriptionDependencies());
+    await requestSubscription(parsed.data, await getSubscriptionDependencies());
     return data({ status: "pending" as const });
   } catch (error) {
     console.error(

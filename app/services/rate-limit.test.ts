@@ -1,21 +1,27 @@
-import Database from "better-sqlite3";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  closeTestWorkflowStores,
+  createTestWorkflowStore,
+} from "~/test/workflow-store";
 import { checkRateLimit } from "./rate-limit";
-import { createWorkflowStore } from "./workflow-store";
+
+afterEach(closeTestWorkflowStores);
 
 describe("rate limiting", () => {
-  it("bounds each key within a fixed window and resets after expiry", () => {
-    const store = createWorkflowStore(new Database(":memory:"));
+  it("bounds each key within a fixed window and resets after expiry", async () => {
+    const store = await createTestWorkflowStore();
     const now = 1_000_000;
-    expect(checkRateLimit(store, "subscribe:local", 2, 60_000, now)).toBe(true);
-    expect(checkRateLimit(store, "subscribe:local", 2, 60_000, now + 1)).toBe(
+    expect(await checkRateLimit(store, "subscribe:local", 2, 60_000, now)).toBe(
       true,
     );
-    expect(checkRateLimit(store, "subscribe:local", 2, 60_000, now + 2)).toBe(
-      false,
-    );
     expect(
-      checkRateLimit(store, "subscribe:local", 2, 60_000, now + 60_001),
+      await checkRateLimit(store, "subscribe:local", 2, 60_000, now + 1),
+    ).toBe(true);
+    expect(
+      await checkRateLimit(store, "subscribe:local", 2, 60_000, now + 2),
+    ).toBe(false);
+    expect(
+      await checkRateLimit(store, "subscribe:local", 2, 60_000, now + 60_001),
     ).toBe(true);
   });
 });

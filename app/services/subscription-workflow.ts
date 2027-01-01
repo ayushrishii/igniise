@@ -46,7 +46,7 @@ export async function requestSubscription(
   input: { email: string; preference: SubscriptionPreference },
   dependencies: WorkflowDependencies,
 ) {
-  const token = createWorkflowToken(dependencies.store, {
+  const token = await createWorkflowToken(dependencies.store, {
     purpose: "subscribe",
     email: input.email,
     payload: { preference: input.preference },
@@ -71,7 +71,7 @@ export async function confirmSubscription(
   token: string,
   dependencies: WorkflowDependencies,
 ) {
-  const pending = readWorkflowToken(
+  const pending = await readWorkflowToken(
     dependencies.store,
     token,
     "subscribe",
@@ -89,7 +89,7 @@ export async function confirmSubscription(
   const topics = topicsForPreference(preference);
   await dependencies.gateway.upsert(pending.email, topics);
 
-  const manageToken = createWorkflowToken(dependencies.store, {
+  const manageToken = await createWorkflowToken(dependencies.store, {
     purpose: "preferences",
     email: pending.email,
     payload: {},
@@ -97,7 +97,7 @@ export async function confirmSubscription(
     ttlMinutes: 60 * 24 * 7,
   });
   const manageUrl = `${dependencies.origin}/subscribe/preferences?token=${manageToken}`;
-  const unsubscribeToken = createWorkflowToken(dependencies.store, {
+  const unsubscribeToken = await createWorkflowToken(dependencies.store, {
     purpose: "unsubscribe",
     email: pending.email,
     payload: {},
@@ -118,12 +118,12 @@ export async function confirmSubscription(
   });
 
   if (
-    !consumeWorkflowToken(
+    !(await consumeWorkflowToken(
       dependencies.store,
       token,
       "subscribe",
       dependencies.secret,
-    )
+    ))
   ) {
     throw new Error("Invalid or expired link");
   }
@@ -135,7 +135,7 @@ export async function updateSubscriptionPreferences(
   topics: readonly TopicSlug[],
   dependencies: WorkflowDependencies,
 ) {
-  const pending = readWorkflowToken(
+  const pending = await readWorkflowToken(
     dependencies.store,
     token,
     "preferences",
@@ -144,12 +144,12 @@ export async function updateSubscriptionPreferences(
   if (!pending) throw new Error("Invalid or expired link");
   await dependencies.gateway.updateTopics(pending.email, topics);
   if (
-    !consumeWorkflowToken(
+    !(await consumeWorkflowToken(
       dependencies.store,
       token,
       "preferences",
       dependencies.secret,
-    )
+    ))
   )
     throw new Error("Invalid or expired link");
   return { email: pending.email, topics };
@@ -159,7 +159,7 @@ export async function unsubscribeSubscription(
   token: string,
   dependencies: WorkflowDependencies,
 ) {
-  const pending = readWorkflowToken(
+  const pending = await readWorkflowToken(
     dependencies.store,
     token,
     "unsubscribe",
@@ -168,12 +168,12 @@ export async function unsubscribeSubscription(
   if (!pending) throw new Error("Invalid or expired link");
   await dependencies.gateway.unsubscribeAll(pending.email);
   if (
-    !consumeWorkflowToken(
+    !(await consumeWorkflowToken(
       dependencies.store,
       token,
       "unsubscribe",
       dependencies.secret,
-    )
+    ))
   )
     throw new Error("Invalid or expired link");
   return { email: pending.email };

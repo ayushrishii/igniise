@@ -80,12 +80,12 @@ export async function action({ request }: Route.ActionArgs) {
       { status: 400 },
     );
   if (
-    !checkRateLimit(
-      getWorkflowStore(),
+    !(await checkRateLimit(
+      await getWorkflowStore(),
       `participate:${request.headers.get("x-forwarded-for") || "local"}`,
       4,
       60 * 60 * 1000,
-    )
+    ))
   ) {
     return data(
       {
@@ -112,7 +112,7 @@ export async function action({ request }: Route.ActionArgs) {
     );
   try {
     await submitParticipation(parsed.data, {
-      ...getParticipationDependencies(),
+      ...(await getParticipationDependencies()),
       id: randomUUID(),
     });
     return data({ status: "sent" as const });

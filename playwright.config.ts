@@ -20,5 +20,8 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    env: {
+      WORKFLOW_STORE: process.env.WORKFLOW_STORE || "pglite",
+    },
   },
 });
