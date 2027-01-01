@@ -3,7 +3,7 @@
 ## Current candidate
 
 - Branch: `release/v1`
-- Candidate commit: `77efdc0`
+- Candidate: current PR head; last application change: `77efdc0`
 - Review PR: https://github.com/ayushrishii/igniise/pull/2
 - Preview domain: https://www.igniise.com
 - Vercel and GitHub CI checks: passing for the candidate commit
