@@ -14,6 +14,13 @@ export function getSanityClient(preview = false) {
     token: preview ? viewerToken : undefined,
     useCdn: !preview,
     perspective: preview ? "drafts" : "published",
-    stega: preview,
+    stega: preview
+      ? {
+          enabled: true,
+          studioUrl:
+            process.env.SANITY_STUDIO_URL ||
+            `${process.env.APP_ORIGIN || "http://localhost:5050"}/studio`,
+        }
+      : false,
   });
 }

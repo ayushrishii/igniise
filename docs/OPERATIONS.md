@@ -62,7 +62,7 @@ Vercel's native Sanity integration is supported directly. Project and dataset se
 6. Preview drafts through Sanity Presentation, then publish.
 7. Replace every illustrative launch item with approved content before public launch.
 
-Public queries expose only `published` and `revised` articles. `forthcoming` items do not create article links or empty routes. Preview cookies are HTTP-only, signed, same-site, and short-lived. Preview metadata includes `noindex`.
+Public queries expose only `published` and `revised` articles. `forthcoming` items do not create article links or empty routes. Preview cookies are HTTP-only, signed, same-site, and short-lived. Preview metadata includes `noindex`. Visual-editing stega uses `SANITY_STUDIO_URL`, defaulting to `/studio` on `APP_ORIGIN`.
 
 ### Content relationships
 
