@@ -3,11 +3,11 @@
 ## Current candidate
 
 - Branch: `release/v1`
-- Candidate: current PR head; last application change: `0f16281`
+- Candidate: current PR head; last application change: `1799872`
 - Review PR: https://github.com/ayushrishii/igniise/pull/2
 - Preview domain: https://www.igniise.com
 - Vercel and GitHub CI checks: passing for the candidate commit
-- Verification: 61 unit tests, 49 production browser tests, clean npm installation, and standard/Vercel production builds
+- Verification: 63 unit tests, 49 production browser tests, clean npm installation, and standard/Vercel production builds
 
 The `www.igniise.com` domain is currently scoped to `release/v1`. Production remains pending final content approval and cutover. The public homepage reports `Active investigation unavailable` until an investigation is published in Sanity.
 
@@ -34,17 +34,17 @@ The Preview deployment passed these real provider checks using Resend's delivery
 - Test contact removed after acceptance.
 - Participation email delivered with HTML input escaped.
 - Participation audit contained category, context, delivery ID, and timestamp metadata.
+- Vercel Analytics script and automatic page view returned `200`; `Subscription Confirmed` and `Participation Submitted` conversion events returned `200` with no email addresses or event-data payloads.
 
 The handover seed completed with 6 articles and 1 investigation as drafts. Viewer-token read-back verified all 13 seed documents and confirmed that none are published. The eStruxture financing teardown and four dated source documents are also drafts; its signed article preview, resolved sources, and `noindex` metadata are verified. Signed Preview URLs rendered the draft homepage with `noindex, nofollow`, preview disable returned `302`, and the temporary secret was removed. Studio receives the correct project configuration, `https://www.igniise.com` is an allowed credentialed CORS origin, and the Sanity login-provider screen is verified. Studio responses retain the baseline security headers while replacing `X-Frame-Options` with a scoped `frame-ancestors 'self' https://*.sanity.io` policy; other routes retain `SAMEORIGIN`. Both the direct Studio URL and the Sanity Dashboard iframe load the editor successfully. `research@igniise.com` is configured as the Production participation recipient and the public contact address in both environments; Preview participation delivery remains on the test address.
 
 ## Remaining launch checks
 
 1. Review and approve Studio drafts and revisions, then send one real-inbox participation check after Production deployment.
-2. Enable Vercel Analytics and verify automatic page views and named conversion events.
-3. Approve final public copy, sources, disclosures, downloadable files, and launch essays.
-4. Publish approved Sanity content and verify the complete public site on the candidate.
-5. Merge the reviewed release PR, deploy Production, rerun provider smoke tests, and verify the final domain.
-6. Tag `v1.0.0` and publish the GitHub release after Production acceptance.
+2. Approve final public copy, sources, disclosures, downloadable files, and launch essays.
+3. Publish approved Sanity content and verify the complete public site on the candidate.
+4. Merge the reviewed release PR, deploy Production, rerun provider smoke tests, and verify the final domain.
+5. Tag `v1.0.0` and publish the GitHub release after Production acceptance.
 
 ## Dependency audit disposition
 
