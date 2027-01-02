@@ -3,11 +3,11 @@
 ## Current candidate
 
 - Branch: `release/v1`
-- Candidate: current PR head; last application change: `77efdc0`
+- Candidate: current PR head; last application change: `006bff4`
 - Review PR: https://github.com/ayushrishii/igniise/pull/2
 - Preview domain: https://www.igniise.com
 - Vercel and GitHub CI checks: passing for the candidate commit
-- Verification: 56 unit tests, 48 production browser tests, clean npm installation, and standard/Vercel production builds
+- Verification: 59 unit tests, 48 production browser tests, clean npm installation, and standard/Vercel production builds
 
 The `www.igniise.com` domain is currently scoped to `release/v1`. Production remains pending final content approval and cutover. The public homepage reports `Active investigation unavailable` until an investigation is published in Sanity.
 
@@ -35,11 +35,11 @@ The Preview deployment passed these real provider checks using Resend's delivery
 - Participation email delivered with HTML input escaped.
 - Participation audit contained category, context, delivery ID, and timestamp metadata.
 
-The handover seed completed with 6 articles and 1 investigation as drafts. Viewer-token read-back verified all 13 seed documents and confirmed that none are published. `research@igniise.com` is configured as the Production participation recipient and the public contact address in both environments; Preview participation delivery remains on the test address.
+The handover seed completed with 6 articles and 1 investigation as drafts. Viewer-token read-back verified all 13 seed documents and confirmed that none are published. Signed Preview URLs rendered the draft homepage with `noindex, nofollow`, preview disable returned `302`, and the temporary secret was removed. `research@igniise.com` is configured as the Production participation recipient and the public contact address in both environments; Preview participation delivery remains on the test address.
 
 ## Remaining launch checks
 
-1. Complete Studio draft/preview/revision review and send one real-inbox participation check after Production deployment.
+1. Review and approve Studio drafts and revisions, then send one real-inbox participation check after Production deployment.
 2. Configure and verify Plausible if launch analytics are enabled.
 3. Approve final public copy, sources, disclosures, downloadable files, and launch essays.
 4. Publish approved Sanity content and verify the complete public site on the candidate.
