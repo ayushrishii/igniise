@@ -3,6 +3,13 @@ import type { Config } from "sanity";
 import { useLoaderData } from "react-router";
 import { contentStoreFromEnvironment } from "~/sanity/config";
 
+export function headers() {
+  return {
+    "X-Frame-Options": "",
+    "Content-Security-Policy": "frame-ancestors 'self' https://*.sanity.io",
+  };
+}
+
 export function loader() {
   return {
     configured: contentStoreFromEnvironment(process.env) === "sanity",
