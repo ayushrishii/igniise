@@ -2,9 +2,11 @@ import { useEffect, useState, type ComponentType } from "react";
 import type { Config } from "sanity";
 import { useLoaderData } from "react-router";
 import { contentStoreFromEnvironment } from "~/sanity/config";
+import { securityHeaders } from "~/lib/security-headers";
 
 export function headers() {
   return {
+    ...securityHeaders,
     "X-Frame-Options": "",
     "Content-Security-Policy": "frame-ancestors 'self' https://*.sanity.io",
   };

@@ -10,6 +10,13 @@ describe("framing security headers", () => {
     expect(headers["Content-Security-Policy"]).toBe(
       "frame-ancestors 'self' https://*.sanity.io",
     );
+    expect(headers).toMatchObject({
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      Vary: "Cookie",
+    });
   });
 
   it("retains same-origin framing protection outside Studio", () => {
