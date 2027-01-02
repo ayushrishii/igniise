@@ -1,12 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+const expectedOrigin = process.env.PLAYWRIGHT_BASE_URL
+  ? new URL(process.env.PLAYWRIGHT_BASE_URL).origin
+  : process.env.APP_ORIGIN || "http://localhost:5050";
+
 test("articles expose canonical, social, and Article structured metadata", async ({
   page,
 }) => {
   await page.goto("/research/the-mandate");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "http://localhost:5050/research/the-mandate",
+    `${expectedOrigin}/research/the-mandate`,
   );
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
     "content",

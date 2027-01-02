@@ -27,7 +27,7 @@ npm run build
 
 ## Content and service setup
 
-The editorial model is designed for Sanity, with embedded Studio and authenticated draft previews. Resend provides confirmation, welcome, participation, and preference/unsubscribe email flows through Topics. Plausible provides optional privacy-conscious analytics.
+The editorial model is designed for Sanity, with embedded Studio and authenticated draft previews. Resend provides confirmation, welcome, participation, and preference/unsubscribe email flows through Topics. Vercel Analytics provides privacy-conscious page views and named conversion events.
 
 Copy `.env.example` to `.env` and supply the provider values locally. Never commit `.env`. Without provider credentials, the public reading experience uses the explicitly labelled local editorial dataset and subscription/delivery actions report their configuration state rather than simulating success.
 

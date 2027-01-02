@@ -1,11 +1,15 @@
 import { validatePreviewUrl } from "@sanity/preview-url-secret";
 import { redirect } from "react-router";
 import { getSanityClient } from "~/sanity/client.server";
-import { safePreviewRedirect } from "~/sanity/config";
+import {
+  safePreviewRedirect,
+  sanitySettingsFromEnvironment,
+} from "~/sanity/config";
 import { enablePreviewCookie } from "~/sanity/session.server";
 
 export async function loader({ request }: { request: Request }) {
-  if (!process.env.SANITY_VIEWER_TOKEN || !process.env.SANITY_PREVIEW_SECRET) {
+  const { viewerToken } = sanitySettingsFromEnvironment(process.env);
+  if (!viewerToken || !process.env.SANITY_PREVIEW_SECRET) {
     throw new Response("Preview is not configured.", { status: 503 });
   }
 

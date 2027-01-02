@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+const expectedOrigin = process.env.PLAYWRIGHT_BASE_URL
+  ? new URL(process.env.PLAYWRIGHT_BASE_URL).origin
+  : process.env.APP_ORIGIN || "http://localhost:5050";
+
 test("hydration has no application warnings or mismatches", async ({
   page,
 }) => {
@@ -31,13 +35,12 @@ test("homepage and articles expose an absolute branded social image", async ({
 }) => {
   for (const path of ["/", "/research/the-mandate"]) {
     await page.goto(path);
+    const imageUrl = `${expectedOrigin}/assets/brand/og-image.png`;
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      "http://localhost:5050/assets/brand/og-image.png",
+      imageUrl,
     );
-    const image = await page.request.get(
-      "http://localhost:5050/assets/brand/og-image.png",
-    );
+    const image = await page.request.get(imageUrl);
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toContain("image/png");
   }

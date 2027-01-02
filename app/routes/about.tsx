@@ -1,14 +1,16 @@
 import { StaticDocument } from "~/components/static-document";
+import { withPreviewNoindex } from "~/lib/seo";
+import type { Route } from "./+types/about";
 
-export function meta() {
-  return [
+export function meta({ matches }: Route.MetaArgs) {
+  return withPreviewNoindex(matches, [
     { title: "About Ayush — igniise" },
     {
       name: "description",
       content:
         "Why Ayush Rishi is building igniise, what he investigates, and which professional conversations he welcomes.",
     },
-  ];
+  ]);
 }
 
 export default function About() {

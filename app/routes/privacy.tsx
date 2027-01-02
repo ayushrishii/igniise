@@ -1,7 +1,9 @@
 import { StaticDocument } from "~/components/static-document";
+import { withPreviewNoindex } from "~/lib/seo";
+import type { Route } from "./+types/privacy";
 
-export function meta() {
-  return [{ title: "Privacy — igniise" }];
+export function meta({ matches }: Route.MetaArgs) {
+  return withPreviewNoindex(matches, [{ title: "Privacy — igniise" }]);
 }
 
 export default function Privacy() {
@@ -26,7 +28,7 @@ export default function Privacy() {
         {
           title: "Security and analytics",
           paragraphs: [
-            "Short-lived technical records may be used for confirmation tokens, abuse prevention, and rate limiting. Plausible is configured for privacy-conscious aggregate analytics without invasive profiling. Standard event labels do not include email addresses or message contents.",
+            "Short-lived technical records may be used for confirmation tokens, abuse prevention, and rate limiting. Vercel Analytics is configured for privacy-conscious aggregate analytics without invasive profiling. Standard event labels do not include email addresses or message contents.",
           ],
         },
         {

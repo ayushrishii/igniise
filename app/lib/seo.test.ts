@@ -6,6 +6,7 @@ import {
   socialMeta,
 } from "./seo";
 import { getArticleBySlug } from "./editorial";
+import * as seoHelpers from "./seo";
 
 describe("search and social metadata", () => {
   it("builds canonical URLs from the public origin", () => {
@@ -33,6 +34,25 @@ describe("search and social metadata", () => {
       name: "twitter:card",
       content: "summary_large_image",
     });
+  });
+
+  it("adds one noindex directive to child routes in preview mode", () => {
+    expect(seoHelpers.withPreviewNoindex).toBeTypeOf("function");
+    const matches = [
+      { id: "root", loaderData: { preview: true } },
+      { id: "routes/home", loaderData: {} },
+    ];
+    const tags = seoHelpers.withPreviewNoindex(matches, [
+      { title: "Preview" },
+      { name: "robots", content: "index, follow" },
+    ]);
+
+    expect(tags).toContainEqual({ title: "Preview" });
+    expect(tags).toContainEqual({
+      name: "robots",
+      content: "noindex, nofollow",
+    });
+    expect(tags).toHaveLength(2);
   });
 
   it("describes a research article with structured data", () => {

@@ -1,7 +1,9 @@
 import { StaticDocument } from "~/components/static-document";
+import { withPreviewNoindex } from "~/lib/seo";
+import type { Route } from "./+types/corrections";
 
-export function meta() {
-  return [{ title: "Corrections — igniise" }];
+export function meta({ matches }: Route.MetaArgs) {
+  return withPreviewNoindex(matches, [{ title: "Corrections — igniise" }]);
 }
 
 export default function Corrections() {

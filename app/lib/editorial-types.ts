@@ -47,7 +47,7 @@ export interface Article {
   countercase: string;
   openItems: string[];
   nextAction: string;
-  sources: Source[];
+  sources: Source[] | null;
   requiresSources: boolean;
   investigationSlug?: string;
   illustrative: boolean;

@@ -9,10 +9,10 @@ The application uses React Router 8 framework mode with server-side rendering, R
 - **Sanity:** editorial documents, relationships, assets, drafts, and Presentation previews.
 - **Resend:** global contacts, editorial Topics, confirmation/welcome messages, and participation delivery.
 - **Postgres + Drizzle:** single-use workflow tokens, fixed-window rate limits, and metadata-only participation audit records, using Neon HTTP in deployed environments and PGlite for local tests.
-- **Plausible:** optional aggregate page analytics and named conversion events.
+- **Vercel Analytics:** automatic page views and named conversion events through `@vercel/analytics/react`.
 - **Local editorial data:** clearly labelled handover working copy used when Sanity is not configured.
 
-Server-only secrets stay in `.env`. Vite exposes only the Sanity project ID, dataset, app origin, and public Plausible settings to browser bundles.
+Server-only secrets stay in `.env`. Vite exposes only the Sanity project ID, dataset, app origin, and public profile settings to browser bundles.
 
 ## Local commands
 
@@ -45,22 +45,24 @@ npm start
 | Draft seed     | `SANITY_EDITOR_TOKEN`                                                                                       |
 | Email          | `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RESEND_RESEARCH_TOPIC_ID`, `RESEND_SOVEREIGN_TOPIC_ID`              |
 | Participation  | `PARTICIPATION_RECIPIENT_EMAIL`, `PUBLIC_CONTACT_EMAIL`                                                     |
-| Analytics      | `PUBLIC_PLAUSIBLE_DOMAIN`, `PUBLIC_PLAUSIBLE_SRC`                                                           |
+| Analytics      | Enabled in the Vercel project; no environment variables required                                            |
 | Public profile | `PUBLIC_LINKEDIN_URL`                                                                                       |
 
 Use a random `TOKEN_SECRET` of at least 32 characters. Never commit `.env` or paste tokens into documentation, issues, or chat. Run `npm run db:migrate` after configuring each deployed Postgres database. Local development and Playwright use embedded PGlite when no hosted database is configured; production requires `DATABASE_URL`.
+
+Vercel's native Sanity integration is supported directly. Project and dataset settings accept the `SANITY_API_*`, `SANITY_STUDIO_*`, and `NEXT_PUBLIC_SANITY_*` aliases; `SANITY_API_READ_TOKEN` supplies preview reads and `SANITY_API_WRITE_TOKEN` supplies draft seeding. Explicit application variables take precedence. Keep Preview and Production on separate Neon resources and scope each environment's origin and secrets independently.
 
 ## Editorial workflow
 
 1. Configure Sanity and open `/studio`.
 2. Run `npm run setup:resend` and place the returned Topic IDs in `.env`.
-3. Optionally run `npm run seed:sanity` to import handover working copy as **drafts only**.
+3. Optionally run `npm run seed:sanity` to import handover working copy as **drafts only**. Run `npm run publish:launch` for a no-change validation of the approved V1 launch set, then `npm run publish:launch -- --publish` to publish it with remapped references and read-back verification.
 4. Draft or edit articles, investigations, sources, claims, assumptions, verdict versions, and downloadable PDFs.
 5. Complete the source, countercase, confidentiality, and disclosure checks.
 6. Preview drafts through Sanity Presentation, then publish.
 7. Replace every illustrative launch item with approved content before public launch.
 
-Public queries expose only `published` and `revised` articles. `forthcoming` items do not create article links or empty routes. Preview cookies are HTTP-only, signed, same-site, and short-lived. Preview metadata includes `noindex`.
+Public queries expose only `published` and `revised` articles. `forthcoming` items do not create article links or empty routes. Preview cookies are HTTP-only, signed, same-site, and short-lived. Preview metadata includes `noindex`. Visual-editing stega uses `SANITY_STUDIO_URL`, defaulting to `/studio` on `APP_ORIGIN`.
 
 ### Content relationships
 
@@ -87,7 +89,7 @@ Resend uses Global Contacts + Topics, not deprecated Audiences.
 
 Readers can challenge an assumption, add a missing variable, compare notes, discuss the work, request a correction, or contact about privacy.
 
-Submissions use native constraints plus server-side Zod validation, same-origin checks, honeypot and timing checks, rate limits, bounded fields, and idempotency keys. Email markup escapes user content. Audit records contain only submission ID, category, context, delivery ID, and timestamp—not email addresses or message bodies.
+Submissions use native constraints plus server-side Zod validation, same-origin checks, honeypot and timing checks, rate limits, bounded fields, and idempotency keys. Fixed-window counters use a single atomic Postgres upsert compatible with Neon HTTP and PGlite. Email markup escapes user content. Audit records contain only submission ID, category, context, delivery ID, and timestamp—not email addresses or message bodies.
 
 The email fallback renders only when `PUBLIC_CONTACT_EMAIL` is configured. Unconfigured providers produce observable error states rather than simulated success.
 

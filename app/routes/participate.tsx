@@ -15,6 +15,7 @@ import {
 import { AnalyticsEvent } from "~/components/analytics";
 import { PageHeader } from "~/components/page-header";
 import { parseParticipation } from "~/lib/forms";
+import { withPreviewNoindex } from "~/lib/seo";
 import { isSameOriginMutation } from "~/lib/security";
 import {
   getParticipationDependencies,
@@ -34,15 +35,15 @@ const categories = [
   ["privacy", "Privacy request"],
 ];
 
-export function meta() {
-  return [
+export function meta({ matches }: Route.MetaArgs) {
+  return withPreviewNoindex(matches, [
     { title: "Contribute to the work — igniise" },
     {
       name: "description",
       content:
         "Challenge a claim, add a missing variable, compare notes, or discuss research relevant to your work.",
     },
-  ];
+  ]);
 }
 
 export function loader({ request }: Route.LoaderArgs) {

@@ -1,18 +1,10 @@
+import { Analytics } from "@vercel/analytics/react";
 import { useEffect } from "react";
 import { trackEvent } from "~/lib/analytics";
 
-export function PlausibleAnalytics() {
-  const domain = process.env.PUBLIC_PLAUSIBLE_DOMAIN;
-  if (!domain) return null;
-  return (
-    <script
-      defer
-      data-domain={domain}
-      src={
-        process.env.PUBLIC_PLAUSIBLE_SRC || "https://plausible.io/js/script.js"
-      }
-    />
-  );
+export function WebAnalytics() {
+  if (!process.env.VERCEL) return null;
+  return <Analytics />;
 }
 
 export function AnalyticsEvent({

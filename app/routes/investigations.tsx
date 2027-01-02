@@ -3,17 +3,18 @@ import { Link, useLoaderData } from "react-router";
 import { PageHeader } from "~/components/page-header";
 import { getPreviewState } from "~/sanity/session.server";
 import { fetchInvestigation } from "~/services/content.server";
+import { withPreviewNoindex } from "~/lib/seo";
 import type { Route } from "./+types/investigations";
 
-export function meta() {
-  return [
+export function meta({ matches }: Route.MetaArgs) {
+  return withPreviewNoindex(matches, [
     { title: "Investigations — igniise" },
     {
       name: "description",
       content:
         "Living investment research with visible mandates, evidence, assumptions, revisions, and verdicts.",
     },
-  ];
+  ]);
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

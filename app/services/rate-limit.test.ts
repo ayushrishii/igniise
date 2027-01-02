@@ -24,4 +24,15 @@ describe("rate limiting", () => {
       await checkRateLimit(store, "subscribe:local", 2, 60_000, now + 60_001),
     ).toBe(true);
   });
+
+  it("does not require driver transactions", async () => {
+    const store = await createTestWorkflowStore();
+    Object.defineProperty(store, "transaction", {
+      value: () => {
+        throw new Error("No transactions support in neon-http driver");
+      },
+    });
+
+    expect(await checkRateLimit(store, "subscribe:neon", 1, 60_000)).toBe(true);
+  });
 });

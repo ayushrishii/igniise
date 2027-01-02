@@ -1,9 +1,12 @@
 import { createClient } from "@sanity/client";
 import { articles, investigations } from "../app/lib/editorial-data";
+import { sanitySettingsFromEnvironment } from "../app/sanity/config";
 
-const projectId = process.env.SANITY_PROJECT_ID;
-const dataset = process.env.SANITY_DATASET;
-const token = process.env.SANITY_EDITOR_TOKEN;
+const {
+  projectId,
+  dataset,
+  editorToken: token,
+} = sanitySettingsFromEnvironment(process.env);
 if (!projectId || !dataset || !token) {
   throw new Error(
     "SANITY_PROJECT_ID, SANITY_DATASET, and SANITY_EDITOR_TOKEN are required.",
