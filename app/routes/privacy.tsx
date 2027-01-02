@@ -1,7 +1,9 @@
 import { StaticDocument } from "~/components/static-document";
+import { withPreviewNoindex } from "~/lib/seo";
+import type { Route } from "./+types/privacy";
 
-export function meta() {
-  return [{ title: "Privacy — igniise" }];
+export function meta({ matches }: Route.MetaArgs) {
+  return withPreviewNoindex(matches, [{ title: "Privacy — igniise" }]);
 }
 
 export default function Privacy() {

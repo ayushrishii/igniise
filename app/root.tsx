@@ -17,16 +17,15 @@ import { PlausibleAnalytics } from "./components/analytics";
 import { MotionProvider } from "./components/motion-provider";
 import { Preloader } from "./components/preloader";
 import { FooterReveal } from "./components/footer-reveal";
+import { withPreviewNoindex } from "./lib/seo";
 import { getPreviewState } from "./sanity/session.server";
 
 export async function loader({ request }: Route.LoaderArgs) {
   return getPreviewState(request);
 }
 
-export function meta({ loaderData }: Route.MetaArgs) {
-  return loaderData?.preview
-    ? [{ name: "robots", content: "noindex, nofollow" }]
-    : [];
+export function meta({ matches }: Route.MetaArgs) {
+  return withPreviewNoindex(matches, []);
 }
 
 export const links: Route.LinksFunction = () => [

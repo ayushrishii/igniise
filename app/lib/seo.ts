@@ -1,4 +1,31 @@
+import type { MetaDescriptor } from "react-router";
 import type { Article } from "./editorial-types";
+
+export function withPreviewNoindex(
+  matches: ReadonlyArray<{
+    id: string;
+    loaderData?: unknown;
+  }>,
+  descriptors: MetaDescriptor[],
+) {
+  const preview = matches.some((match) => {
+    if (
+      match.id !== "root" ||
+      typeof match.loaderData !== "object" ||
+      match.loaderData === null ||
+      !("preview" in match.loaderData)
+    )
+      return false;
+    return match.loaderData.preview === true;
+  });
+  if (!preview) return descriptors;
+  return [
+    ...descriptors.filter(
+      (descriptor) => !("name" in descriptor && descriptor.name === "robots"),
+    ),
+    { name: "robots", content: "noindex, nofollow" },
+  ];
+}
 
 export function canonicalUrl(path: string, origin: string) {
   return new URL(path, origin).toString();

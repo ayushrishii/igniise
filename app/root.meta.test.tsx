@@ -21,14 +21,20 @@ describe("root preview metadata", () => {
     });
 
     const data = await root.loader({ request } as never);
-    expect(root.meta?.({ loaderData: data } as never)).toEqual([
-      { name: "robots", content: "noindex, nofollow" },
-    ]);
+    expect(
+      root.meta?.({
+        matches: [{ id: "root", loaderData: data }],
+      } as never),
+    ).toEqual([{ name: "robots", content: "noindex, nofollow" }]);
   });
 
   it("leaves normal public metadata unchanged", async () => {
     const request = new Request("https://www.igniise.com/");
     const data = await root.loader({ request } as never);
-    expect(root.meta?.({ loaderData: data } as never)).toEqual([]);
+    expect(
+      root.meta?.({
+        matches: [{ id: "root", loaderData: data }],
+      } as never),
+    ).toEqual([]);
   });
 });

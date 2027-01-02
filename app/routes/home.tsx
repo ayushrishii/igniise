@@ -6,7 +6,7 @@ import { LogoOrbHero } from "~/components/logo-orb-hero";
 import { Reveal } from "~/components/reveal";
 import { HeroGradient } from "~/components/hero-gradient";
 import { DownloadLink } from "~/components/download-link";
-import { socialMeta } from "~/lib/seo";
+import { socialMeta, withPreviewNoindex } from "~/lib/seo";
 import { getPreviewState } from "~/sanity/session.server";
 import {
   fetchArticles,
@@ -15,8 +15,8 @@ import {
 } from "~/services/content.server";
 import type { Route } from "./+types/home";
 
-export function meta() {
-  return [
+export function meta({ matches }: Route.MetaArgs) {
+  return withPreviewNoindex(matches, [
     { title: "igniise — private capital, physical economy, ownership" },
     {
       name: "description",
@@ -30,7 +30,7 @@ export function meta() {
       path: "/",
       origin: process.env.APP_ORIGIN || "http://localhost:5050",
     }),
-  ];
+  ]);
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

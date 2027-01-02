@@ -13,6 +13,7 @@ import {
 } from "~/components/form-primitives";
 import { PageHeader } from "~/components/page-header";
 import { parseSubscription } from "~/lib/forms";
+import { withPreviewNoindex } from "~/lib/seo";
 import { isSameOriginMutation } from "~/lib/security";
 import {
   getSubscriptionDependencies,
@@ -23,15 +24,15 @@ import { checkRateLimit } from "~/services/rate-limit";
 import { requestSubscription } from "~/services/subscription-workflow";
 import type { Route } from "./+types/subscribe";
 
-export function meta() {
-  return [
+export function meta({ matches }: Route.MetaArgs) {
+  return withPreviewNoindex(matches, [
     { title: "Subscribe — igniise" },
     {
       name: "description",
       content:
         "Follow active investigations into capital, infrastructure, and ownership. No daily market noise.",
     },
-  ];
+  ]);
 }
 
 export function loader() {
