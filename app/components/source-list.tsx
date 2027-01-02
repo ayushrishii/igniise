@@ -1,8 +1,8 @@
 import { ExternalLink } from "lucide-react";
 import type { Source } from "~/lib/editorial-types";
 
-export function SourceList({ sources }: { sources: Source[] }) {
-  if (sources.length === 0) {
+export function SourceList({ sources }: { sources: Source[] | null }) {
+  if (!sources || sources.length === 0) {
     return (
       <p className="empty-state">
         No external sources are cited in this mandate. Its working assumptions

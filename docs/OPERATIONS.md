@@ -56,7 +56,7 @@ Vercel's native Sanity integration is supported directly. Project and dataset se
 
 1. Configure Sanity and open `/studio`.
 2. Run `npm run setup:resend` and place the returned Topic IDs in `.env`.
-3. Optionally run `npm run seed:sanity` to import handover working copy as **drafts only**.
+3. Optionally run `npm run seed:sanity` to import handover working copy as **drafts only**. Run `npm run publish:launch` for a no-change validation of the approved V1 launch set, then `npm run publish:launch -- --publish` to publish it with remapped references and read-back verification.
 4. Draft or edit articles, investigations, sources, claims, assumptions, verdict versions, and downloadable PDFs.
 5. Complete the source, countercase, confidentiality, and disclosure checks.
 6. Preview drafts through Sanity Presentation, then publish.

@@ -12,6 +12,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "seed:sanity": "tsx --env-file=.env scripts/seed-sanity.ts",
+    "publish:launch": "tsx --env-file=.env scripts/publish-launch-content.ts",
     "setup:resend": "tsx --env-file=.env scripts/setup-resend.ts",
     "lint": "eslint .",
     "format": "prettier --write .",

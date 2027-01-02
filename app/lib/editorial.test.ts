@@ -49,5 +49,12 @@ describe("editorial content", () => {
     expect(
       getPublicationIssues({ ...article!, sources: [], requiresSources: true }),
     ).toContain("At least one dated source is required.");
+    expect(
+      getPublicationIssues({
+        ...article!,
+        sources: null,
+        requiresSources: true,
+      }),
+    ).toContain("At least one dated source is required.");
   });
 });

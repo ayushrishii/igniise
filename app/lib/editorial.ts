@@ -47,10 +47,10 @@ export function getPublicationIssues(article: Article) {
     issues.push("A current answer is required.");
   if (!article.countercase.trim())
     issues.push("A substantive countercase is required.");
-  if (article.requiresSources && article.sources.length === 0)
+  if (article.requiresSources && !article.sources?.length)
     issues.push("At least one dated source is required.");
   if (
-    article.sources.some((source) => !source.publicationDate || !source.url)
+    article.sources?.some((source) => !source.publicationDate || !source.url)
   ) {
     issues.push("Every source requires a publication date and URL.");
   }
