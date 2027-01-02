@@ -92,21 +92,10 @@ export async function fetchArticle(
   preview = false,
 ): Promise<Article | null> {
   if (!isSanityEnabled()) return getArticleBySlug(slug);
-  const client = getSanityClient(preview);
-  const article = await client.fetch(
+  return getSanityClient(preview).fetch(
     `*[_type == "article" && slug.current == $slug && (publicationStatus in ["published", "revised"] || $preview)][0] ${articleSelection}`,
     { slug, preview },
   );
-  console.log("Sanity article lookup", {
-    projectId: client.config().projectId,
-    dataset: client.config().dataset,
-    perspective: client.config().perspective,
-    slug,
-    preview,
-    found: Boolean(article),
-    section: article?.section,
-  });
-  return article;
 }
 
 export async function fetchInvestigations(
