@@ -46,7 +46,6 @@ npm start
 | Email          | `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RESEND_RESEARCH_TOPIC_ID`, `RESEND_SOVEREIGN_TOPIC_ID`              |
 | Participation  | `PARTICIPATION_RECIPIENT_EMAIL`, `PUBLIC_CONTACT_EMAIL`                                                     |
 | Analytics      | Enabled in the Vercel project; no environment variables required                                            |
-| Public profile | `PUBLIC_LINKEDIN_URL`                                                                                       |
 
 Use a random `TOKEN_SECRET` of at least 32 characters. Never commit `.env` or paste tokens into documentation, issues, or chat. Run `npm run db:migrate` after configuring each deployed Postgres database. Local development and Playwright use embedded PGlite when no hosted database is configured; production requires `DATABASE_URL`.
 

@@ -9,7 +9,7 @@
 - Production deployment: `dpl_AKeXMxmvSySwy3JN1k3YUhYcjJjF`
 - Deployment URL: https://igniise-p9f3e37nx-ayushrishii.vercel.app
 - GitHub CI: passing on `main`
-- Verification: 70 unit tests, 48 local production browser tests, 45 public Production browser tests, clean npm installation, and standard/Vercel production builds
+- Verification: 71 unit tests, 48 local production browser tests, 45 public Production browser tests, clean npm installation, and standard/Vercel production builds
 
 `www.igniise.com` is assigned to the Production deployment, and `igniise.com` redirects to it with a `308`. The approved investigation, launch articles, sources, evidence records, and forthcoming placeholders are published in Sanity.
 
@@ -78,4 +78,4 @@ Track these upstream and reassess when compatible updates are available. Do not 
 
 ## Content-first operation
 
-For routine editorial updates, open `/studio`, edit a draft, preview it, complete the source/countercase/confidentiality/disclosure checks, and publish or revise it. Articles, investigations, sources, claims, assumptions, verdicts, and real PDF assets do not require a code deployment. Build full-length research and Sovereign Builder pieces through this workflow, keeping unpublished routes and forthcoming labels accurate. Monitor Vercel errors, provider delivery, Core Web Vitals, Postgres health, and content freshness before prioritizing additional product features.
+For routine editorial updates, open `/studio`, edit a draft, preview it, complete the source/countercase/confidentiality/disclosure checks, and publish or revise it. Articles, investigations, sources, claims, assumptions, verdicts, and real PDF assets do not require a code deployment. The public profile links to https://ayushrishi.substack.com. Build full-length research and Sovereign Builder pieces through this workflow, keeping unpublished routes and forthcoming labels accurate. Monitor Vercel errors, provider delivery, Core Web Vitals, Postgres health, and content freshness before prioritizing additional product features.

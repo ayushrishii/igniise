@@ -51,6 +51,9 @@ export function SiteFooter() {
           <Link className="footer-link" to="/privacy">
             Privacy
           </Link>
+          <a className="footer-link" href="https://ayushrishi.substack.com">
+            Substack
+          </a>
           <span className="mt-4 font-mono text-xs">
             Independent research · Not investment advice
           </span>
