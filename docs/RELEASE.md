@@ -3,7 +3,7 @@
 ## Current candidate
 
 - Branch: `release/v1`
-- Candidate: current PR head; last application change: `9fa5a74`
+- Candidate: current PR head; last application change: `0f16281`
 - Review PR: https://github.com/ayushrishii/igniise/pull/2
 - Preview domain: https://www.igniise.com
 - Vercel and GitHub CI checks: passing for the candidate commit
@@ -35,7 +35,7 @@ The Preview deployment passed these real provider checks using Resend's delivery
 - Participation email delivered with HTML input escaped.
 - Participation audit contained category, context, delivery ID, and timestamp metadata.
 
-The handover seed completed with 6 articles and 1 investigation as drafts. Viewer-token read-back verified all 13 seed documents and confirmed that none are published. Signed Preview URLs rendered the draft homepage with `noindex, nofollow`, preview disable returned `302`, and the temporary secret was removed. Studio receives the correct project configuration, `https://www.igniise.com` is an allowed credentialed CORS origin, and the Sanity login-provider screen is verified. Studio responses retain the baseline security headers while replacing `X-Frame-Options` with a scoped `frame-ancestors 'self' https://*.sanity.io` policy; other routes retain `SAMEORIGIN`. Both the direct Studio URL and the Sanity Dashboard iframe load the editor successfully. `research@igniise.com` is configured as the Production participation recipient and the public contact address in both environments; Preview participation delivery remains on the test address.
+The handover seed completed with 6 articles and 1 investigation as drafts. Viewer-token read-back verified all 13 seed documents and confirmed that none are published. The eStruxture financing teardown and four dated source documents are also drafts; its signed article preview, resolved sources, and `noindex` metadata are verified. Signed Preview URLs rendered the draft homepage with `noindex, nofollow`, preview disable returned `302`, and the temporary secret was removed. Studio receives the correct project configuration, `https://www.igniise.com` is an allowed credentialed CORS origin, and the Sanity login-provider screen is verified. Studio responses retain the baseline security headers while replacing `X-Frame-Options` with a scoped `frame-ancestors 'self' https://*.sanity.io` policy; other routes retain `SAMEORIGIN`. Both the direct Studio URL and the Sanity Dashboard iframe load the editor successfully. `research@igniise.com` is configured as the Production participation recipient and the public contact address in both environments; Preview participation delivery remains on the test address.
 
 ## Remaining launch checks
 
