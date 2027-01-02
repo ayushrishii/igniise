@@ -3,11 +3,11 @@
 ## Current release
 
 - Release: `v1.0.0`
-- Production source: `main`, application merge `52716c2`
+- Production source: `main`, release merge `f204595`
 - Release PR: https://github.com/ayushrishii/igniise/pull/2
 - Public domain: https://www.igniise.com
-- Production deployment: `dpl_AKeXMxmvSySwy3JN1k3YUhYcjJjF`
-- Deployment URL: https://igniise-p9f3e37nx-ayushrishii.vercel.app
+- Production deployment: `dpl_HsrMzFs2LTyTNRYkEGdxSsiRLou7`
+- Deployment URL: https://igniise-py9t7r5v1-ayushrishii.vercel.app
 - GitHub CI: passing on `main`
 - Verification: 71 unit tests, 48 local production browser tests, 45 public Production browser tests, clean npm installation, and standard/Vercel production builds
 
@@ -53,7 +53,7 @@ The production-content run exposed and fixed Sanity's nullable source-array cont
 ## Production acceptance evidence
 
 - All 45 non-mutating public browser tests passed on `https://www.igniise.com`, including canonical/social metadata, WCAG AA, responsive layouts, editorial journeys, motion, WebGL, feeds, and Studio security headers.
-- The `www.igniise.com` alias resolves to `dpl_AKeXMxmvSySwy3JN1k3YUhYcjJjF` on `main` commit `52716c2`.
+- The `www.igniise.com` alias resolves to `dpl_HsrMzFs2LTyTNRYkEGdxSsiRLou7` on `main` commit `f204595`.
 - A Production confirmation email was requested with Resend's delivery-test address; invalid-token handling succeeded and no contact was confirmed by the smoke test.
 - A real participation message was delivered to `research@igniise.com`, and its test token, rate-limit, and audit rows were removed afterward.
 - Production Vercel Analytics script, automatic page views, and the `Participation Submitted` conversion event returned `200`. Aggregate custom-event API access requires a Pro or Enterprise plan; no plan change was made.
@@ -68,7 +68,7 @@ Track these upstream and reassess when compatible updates are available. Do not 
 
 ## Rollback
 
-- The current known-good Production deployment is `dpl_AKeXMxmvSySwy3JN1k3YUhYcjJjF` on application merge `52716c2`.
+- The current known-good Production deployment is `dpl_HsrMzFs2LTyTNRYkEGdxSsiRLou7` on release merge `f204595`.
 - The accepted Preview fallback is https://igniise-7zj4d9yd5-ayushrishii.vercel.app on commit `b567ef8`.
 - If rollback is required, revert the application merge and redeploy the previous known-good deployment. Reassign the custom domain through Vercel while investigating.
 - The local pre-launch Production workflow export is `.vercel/backups/workflow-pre-v1-2027-01-02T13-19-01.549Z.json`; it contains zero token, rate-limit, or audit rows and is excluded from Git.
