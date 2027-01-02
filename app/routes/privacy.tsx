@@ -28,7 +28,7 @@ export default function Privacy() {
         {
           title: "Security and analytics",
           paragraphs: [
-            "Short-lived technical records may be used for confirmation tokens, abuse prevention, and rate limiting. Plausible is configured for privacy-conscious aggregate analytics without invasive profiling. Standard event labels do not include email addresses or message contents.",
+            "Short-lived technical records may be used for confirmation tokens, abuse prevention, and rate limiting. Vercel Analytics is configured for privacy-conscious aggregate analytics without invasive profiling. Standard event labels do not include email addresses or message contents.",
           ],
         },
         {

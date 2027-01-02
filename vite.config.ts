@@ -12,16 +12,11 @@ export default defineConfig(({ mode }) => {
 
   return {
     define: {
+      "process.env.VERCEL": JSON.stringify(process.env.VERCEL || ""),
       "process.env.SANITY_PROJECT_ID": JSON.stringify(projectId || ""),
       "process.env.SANITY_DATASET": JSON.stringify(dataset || "production"),
       "process.env.APP_ORIGIN": JSON.stringify(
         process.env.APP_ORIGIN || "http://localhost:5050",
-      ),
-      "process.env.PUBLIC_PLAUSIBLE_DOMAIN": JSON.stringify(
-        process.env.PUBLIC_PLAUSIBLE_DOMAIN || "",
-      ),
-      "process.env.PUBLIC_PLAUSIBLE_SRC": JSON.stringify(
-        process.env.PUBLIC_PLAUSIBLE_SRC || "",
       ),
     },
     plugins: [tailwindcss(), reactRouter()],

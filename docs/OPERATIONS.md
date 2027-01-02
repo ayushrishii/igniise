@@ -9,10 +9,10 @@ The application uses React Router 8 framework mode with server-side rendering, R
 - **Sanity:** editorial documents, relationships, assets, drafts, and Presentation previews.
 - **Resend:** global contacts, editorial Topics, confirmation/welcome messages, and participation delivery.
 - **Postgres + Drizzle:** single-use workflow tokens, fixed-window rate limits, and metadata-only participation audit records, using Neon HTTP in deployed environments and PGlite for local tests.
-- **Plausible:** optional aggregate page analytics and named conversion events.
+- **Vercel Analytics:** automatic page views and named conversion events through `@vercel/analytics/react`.
 - **Local editorial data:** clearly labelled handover working copy used when Sanity is not configured.
 
-Server-only secrets stay in `.env`. Vite exposes only the Sanity project ID, dataset, app origin, and public Plausible settings to browser bundles.
+Server-only secrets stay in `.env`. Vite exposes only the Sanity project ID, dataset, app origin, and public profile settings to browser bundles.
 
 ## Local commands
 
@@ -45,7 +45,7 @@ npm start
 | Draft seed     | `SANITY_EDITOR_TOKEN`                                                                                       |
 | Email          | `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RESEND_RESEARCH_TOPIC_ID`, `RESEND_SOVEREIGN_TOPIC_ID`              |
 | Participation  | `PARTICIPATION_RECIPIENT_EMAIL`, `PUBLIC_CONTACT_EMAIL`                                                     |
-| Analytics      | `PUBLIC_PLAUSIBLE_DOMAIN`, `PUBLIC_PLAUSIBLE_SRC`                                                           |
+| Analytics      | Enabled in the Vercel project; no environment variables required                                            |
 | Public profile | `PUBLIC_LINKEDIN_URL`                                                                                       |
 
 Use a random `TOKEN_SECRET` of at least 32 characters. Never commit `.env` or paste tokens into documentation, issues, or chat. Run `npm run db:migrate` after configuring each deployed Postgres database. Local development and Playwright use embedded PGlite when no hosted database is configured; production requires `DATABASE_URL`.

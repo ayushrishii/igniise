@@ -13,7 +13,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
-import { PlausibleAnalytics } from "./components/analytics";
+import { WebAnalytics } from "./components/analytics";
 import { MotionProvider } from "./components/motion-provider";
 import { Preloader } from "./components/preloader";
 import { FooterReveal } from "./components/footer-reveal";
@@ -73,7 +73,7 @@ export default function App() {
       </div>
       <FooterReveal />
       <div className="footer-reveal-spacer" aria-hidden="true" />
-      <PlausibleAnalytics />
+      <WebAnalytics />
     </div>
   );
 }

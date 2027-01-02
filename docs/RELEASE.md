@@ -40,7 +40,7 @@ The handover seed completed with 6 articles and 1 investigation as drafts. Viewe
 ## Remaining launch checks
 
 1. Review and approve Studio drafts and revisions, then send one real-inbox participation check after Production deployment.
-2. Configure and verify Plausible if launch analytics are enabled.
+2. Enable Vercel Analytics and verify automatic page views and named conversion events.
 3. Approve final public copy, sources, disclosures, downloadable files, and launch essays.
 4. Publish approved Sanity content and verify the complete public site on the candidate.
 5. Merge the reviewed release PR, deploy Production, rerun provider smoke tests, and verify the final domain.
